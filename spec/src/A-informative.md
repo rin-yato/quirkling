@@ -18,6 +18,8 @@ draw(pose(state))
 - **Settled.** When every channel is at rest and there is no hop, shake, tremble, loop, sleep or blink, stepping changes nothing but the clock until the next timer or the idle deadline. A host MAY stop its frame loop and fast-forward `tick` to that point (the reference core exposes `isSettled` and `nextDue`), or simply keep stepping. Fast-forwarding must still fire timers at their due ticks, in order.
 - **Off-screen.** A host MAY stop stepping while the mascot is hidden. The state then freezes as a whole, timers included.
 - **Input mapping.** Global pointer moves → `pointer` (relative to the host centre). Pointer enter/leave/down/up/cancel on the host → the matching events. Key events on the focused host → `key`. Key presses, wheel and pointer-down anywhere → `activity`. The platform's reduced-motion setting → `setReduced`. Size changes → `setHostSize`.
+- **Coalesce pointer moves.** Deliver at most one `pointer` event per step: keep only the latest move since the last step and drop the earlier ones. Browsers can fire several moves per frame; applied on the same tick, each is measured against the 4 ms minimum `dt` (§9.4), so the pointer looks faster than it is and scares (§9.5) become too easy.
+- **Seeds.** Give each mascot on a page its own seed unless the user sets one (for example its mount order, starting at 1). With the default seed 1 everywhere, mascots created together blink in lockstep.
 
 ### A.2 Performance {#performance}
 
