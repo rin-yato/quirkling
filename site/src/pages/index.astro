@@ -1,0 +1,332 @@
+---
+import Base from "../layouts/Base.astro"
+import Q from "../components/Q.astro"
+import Icon from "../components/Icon.astro"
+import Shapes from "../components/Shapes.astro"
+import Toasts, { PageToaster } from "../components/Toasts.tsx"
+import { ACT_NAMES } from "../../../core/src"
+import { QUIET } from "../lib/mascot"
+import { prompt } from "../lib/prompt"
+import { GITHUB, SPEC_PATH, PROMPT_PATH } from "../lib/site"
+import { readdirSync } from "node:fs"
+import { resolve } from "node:path"
+
+const root = resolve(process.cwd(), "..")
+const countFiles = (dir: string): number =>
+  readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? countFiles(resolve(dir, e.name)) : /\.jsonl?$/.test(e.name) ? 1 : 0), 0)
+const checks = countFiles(resolve(root, "conformance/vectors")) + countFiles(resolve(root, "conformance/traces"))
+
+const LABEL: Record<string, string> = { lookUp: "Look up", lookDown: "Look down", lookAround: "Look around" }
+const label = (a: string) => LABEL[a] ?? a[0].toUpperCase() + a.slice(1)
+const LOOPS = new Set(["loading", "thinking"])
+const STILL = { behavior: { follow: false, scare: false, blink: false } }
+const PRESETS: [string, Record<string, unknown>][] = [
+  ["Default", {}],
+  ["Dots", { eyes: { shape: "dot", size: 0.15 } }],
+  ["Rings", { eyes: { shape: "ring", size: 0.22 } }],
+  ["Big eyes", { eyes: { size: 0.24 } }],
+  ["Dim & wide", { eyes: { spacing: 0.66, size: 0.13, height: 0.44 } }],
+  ["Tall", { body: { aspect: -0.6 }, eyes: { height: 0.3, shape: "vpill", size: 0.13 } }],
+  ["Wide", { body: { aspect: 0.5 }, eyes: { shape: "hpill", size: 0.16 } }],
+  ["Sharp", { body: { roundness: 0 } }],
+  ["Wobbly", { body: { wobble: 0.7, roundness: 0.62 } }],
+  ["Pupils", { eyes: { pupils: true, spacing: 0.5 } }],
+  ["Glint", { extras: { glint: true } }],
+]
+const PALETTES = [["cobalt", "#2256F2", "Cobalt"], ["ink", "#1D1C1A", "Ink"], ["paper", "#FFFFFF", "Paper"], ["tomato", "#F0533A", "Tomato"], ["moss", "#3F9A5B", "Moss"]]
+const TRIES = [["move", "move"], ["hover", "hover"], ["click", "click"], ["fast", "click fast"], ["hold", "hold"], ["rush", "rush at it"], ["leave", "leave it"]]
+const PROMPT = prompt(Astro.url.origin)
+const ext = { target: "_blank", rel: "noopener" }
+const live = (cfg: Record<string, unknown> = {}) => ({ config: { ...QUIET, ...cfg } })
+---
+<Base title="Quirkling · a mascot with two eyes" description="A small, slightly silly face that pays attention. A mascot as a spec: any shape, any stack, frame for frame.">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <span class="wordmark">
+      <Q size={24} id="logo" spec={{ interactive: true, config: { behavior: { scare: false } } }} />
+      <a href="#top">Quirkling</a>
+    </span>
+    <nav aria-label="Sections">
+      <a href="#moods">Moods</a><a href="#shapes">Shapes</a><a href="#alive">In your app</a><a href="#agents">For agents</a><a href="#spec">Spec</a>
+    </nav>
+    <span class="spacer"></span>
+    <button type="button" class="icon-btn" id="motion-toggle" aria-pressed="false" aria-label="Reduce motion" data-tip="Motion on" data-tip-on="Motion off">
+      <svg class="i-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 10c2-6 4-6 6 0s4 6 6 0" /></svg>
+      <svg class="i-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12" /></svg>
+    </button>
+    <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" data-tip="Dark mode" data-tip-on="Light mode">
+      <svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" /><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" /></svg>
+      <svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z" /></svg>
+    </button>
+    <a class="icon-btn" href={GITHUB} aria-label="Quirkling on GitHub" data-tip="GitHub" {...ext}><svg viewBox="0 0 16 16" aria-hidden="true" class="fill"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">Quirkling · spec v0.1</p>
+      <h1>A small, slightly silly face that pays attention.</h1>
+      <p class="lede">Two eyes, a few springs and strong opinions. Drop it into any app.</p>
+      <div class="ctas">
+        <button type="button" class="cta" data-copy-prompt>
+          <span class="swap"><Icon name="copy" class="i-copy" /><Icon name="check" class="i-check" /></span>
+          <span class="label">Copy prompt for your agent</span>
+        </button>
+        <a class="link-arrow" href={SPEC_PATH} {...ext}>Read the spec <Icon name="arrow-right" /></a>
+      </div>
+      <div class="tries" aria-label="Things to try">
+        {TRIES.map(([k, t]) => <span class="chip" data-try={k}>{t}</span>)}
+      </div>
+    </div>
+    <div class="well hero-stage">
+      <Q size={210} id="hero" spec={{ interactive: true, config: { behavior: { sleepy: true, idleMs: 20000 } } }} />
+      <div class="status" data-mood-for="hero" aria-hidden="true">mood <b>neutral</b></div>
+    </div>
+  </section>
+
+  <!-- MOODS -->
+  <section class="sec" id="moods">
+    <div class="sec-head">
+      <span class="sec-num">01 · Moods</span>
+      <h2>Seventeen moods, one face</h2>
+      <p class="muted">Tap one. Then give it a new face.</p>
+    </div>
+    <div class="play">
+      <div class="well play-stage">
+        <Q size={220} id="play" spec={{ interactive: true, seed: 7 }} />
+        <div class="status" data-mood-for="play" aria-hidden="true">mood <b>neutral</b></div>
+      </div>
+      <div class="card ctrl">
+        <div class="btns">
+          {ACT_NAMES.map((a) => LOOPS.has(a)
+            ? <button type="button" class="act" data-act={a} data-for="play" aria-pressed="false">{label(a)}<Icon name="repeat" size={12} class="loop" /></button>
+            : <button type="button" class="act" data-act={a} data-for="play">{label(a)}</button>)}
+        </div>
+        <div class="divider"></div>
+        <div class="presets">
+          {PRESETS.map(([name, p], i) => (
+            <button type="button" class="preset" data-preset={JSON.stringify(p)} aria-pressed={String(i === 0)} title={name}>
+              <Q size={36} spec={{ config: { ...p, ...STILL } }} /><span>{name}</span>
+            </button>
+          ))}
+        </div>
+        <div class="divider"></div>
+        <div class="swatches" role="group" aria-label="Colour">
+          {PALETTES.map(([v, c, t]) => <button type="button" class="swatch" data-palette={v} aria-pressed={String(v === "cobalt")} aria-label={t} title={t} style={`--c:${c}`}></button>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Shapes />
+
+  <!-- ALIVE -->
+  <section class="sec" id="alive">
+    <div class="sec-head">
+      <span class="sec-num">03 · In your app</span>
+      <h2>Same app, suddenly alive</h2>
+      <p class="muted">It lives where your app waits, empties out or breaks. Everything here is real. Poke it.</p>
+    </div>
+
+    <!-- favicon -->
+    <div class="group">
+      <div class="group-head">
+        <h3>In the tab</h3>
+        <p>Your favicon can react too. Press one, then look at this tab.</p>
+      </div>
+      <div class="card demo">
+        <div class="tabdemo">
+        <div class="chrome">
+          <div class="strip">
+                        <span class="tab"><i class="nb n2"></i><span>Inbox (3)</span></span>
+            <span class="tab active"><Q size={16} id="tabq" spec={live()} /><span>Acme · Dashboard</span></span>
+            <span class="tab"><i class="nb n3"></i><span>Release notes</span></span>
+            <span class="tab"><i class="nb n4"><b>12</b></i><span>Calendar</span></span>
+          </div>
+          <div class="addr"><Icon name="chevron-left" size={15} /><Icon name="chevron-right" size={15} class="off" /><Icon name="rotate-cw" size={13} /><i><span class="scheme">https://</span>acme.dev/dashboard</i></div>
+        </div>
+        <div class="zoom" aria-hidden="true"><Q size={48} id="tablens" spec={live()} /><span>The tab icon,<br />3× bigger</span></div>
+        </div>
+        <div class="demo-bar">
+          {[["hop", "Hop"], ["success", "Done"], ["error", "Oops"], ["lookAround", "Look around"], ["wink", "Wink"]].map(([a, t]) => <button type="button" class="btn sm" data-fav={a}>{t}</button>)}
+          <span class="hint">animates the real favicon of this tab</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- plain vs alive -->
+    <div class="group">
+      <div class="group-head">
+        <h3>On the screens nobody designs</h3>
+        <p>Loading, empty, not found. Same screens, with and without.</p>
+      </div>
+      <div class="card demo app-demo" id="app-demo">
+        <div class="apphead">
+          <span class="wordmark small-mark"><Q size={22} spec={{ interactive: true, config: { behavior: { scare: false } } }} label="Acme home" />Acme</span>
+          <span class="spacer"></span>
+          <span class="hint">Try both</span>
+          <button type="button" class="btn sm" data-load="ok"><Icon name="rotate-cw" size={13} />Load</button>
+          <button type="button" class="btn sm" data-load="fail"><Icon name="zap-off" size={13} />Fail</button>
+        </div>
+        <div class="cmp">
+          <span class="cmp-col" style="--r:1;--c:1">Without</span>
+          <span class="cmp-col alive-col" style="--r:1;--c:2"><Q size={14} spec={live()} />With Quirkling</span>
+
+          <div class="cell" style="--r:2;--c:1">
+            <div class="state-body loader" data-phase="loading"><span class="spinner" aria-hidden="true"></span><span class="state-text" aria-live="polite">Loading dashboard…</span></div>
+          </div>
+          <div class="cell alive" style="--r:2;--c:2">
+            <div class="state-body loader" data-phase="loading"><Q size={52} id="loadq" spec={{ loop: "loading", config: QUIET }} /><span class="state-text">Loading dashboard…</span></div>
+          </div>
+
+          <div class="cell" style="--r:3;--c:1">
+            <div class="state-body"><span class="state-title">No comments yet</span><span class="state-text">Select some text to start a thread.</span></div>
+          </div>
+          <div class="cell alive" style="--r:3;--c:2">
+            <div class="state-body"><Q size={44} spec={{ expr: "lookDown", config: QUIET }} /><span class="state-title">No comments yet</span><span class="state-text">Select some text to start a thread.</span></div>
+          </div>
+
+          <div class="cell" style="--r:4;--c:1">
+            <div class="state-body nf"><div class="box"><span class="code">404</span><span class="nf-title">Nothing here</span><span class="state-text">The link lost a letter.</span></div></div>
+          </div>
+          <div class="cell alive" style="--r:4;--c:2">
+            <div class="state-body nf"><div class="box">
+              <div class="peek"><Q size={56} spec={{ interactive: true, expr: "worried", peek: true }} label="Quirkling, peeking. Press to make it hop." /></div>
+              <span class="code">404</span><span class="nf-title">Nothing here</span><span class="state-text">The link lost a letter.</span>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- toasts + chat -->
+    <div class="pair">
+      <div class="group">
+        <div class="group-head">
+          <h3>In a toast</h3>
+          <p>One look says how it went.</p>
+        </div>
+        <div class="card demo toast-card">
+          <div class="toast-stage"><span class="toast-empty">Toasts land here.</span></div>
+          <div class="demo-bar"><Toasts client:visible /></div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-head">
+          <h3>In a chat</h3>
+          <p>It thinks while your bot does.</p>
+        </div>
+        <div class="card demo chat-card">
+          <div class="chat-head"><b>Acme Assistant</b><span class="chat-status" id="chat-status">online</span></div>
+          <div class="chat" id="chat" aria-live="polite">
+            <div class="msg bot"><span class="bot-av" id="bot-av"><Q size={30} id="chatq" spec={live()} /></span><div class="bubble">Hi! Ask me anything about your projects.</div></div>
+          </div>
+          <form class="chat-input" id="chat-form">
+            <input type="text" id="chat-text" placeholder="Ask Acme…" aria-label="Message" autocomplete="off" />
+            <button type="submit" class="send" aria-label="Send"><Icon name="arrow-up" /></button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- elsewhere -->
+    <div class="group">
+      <div class="group-head">
+        <h3>And everywhere else</h3>
+        <p>A terminal, a home screen, a footer. Same face.</p>
+      </div>
+      <div class="trio">
+        <div class="term" role="img" aria-label="Terminal output with the mascot as a two-character face">
+          <div><span class="p">$</span> acme deploy</div>
+          <div>&nbsp;&nbsp;<span class="ok">✓</span> built <span class="dim">· 1.2 s</span></div>
+          <div><span class="tface">^^</span> deployed</div>
+          <div class="gap"><span class="p">$</span> acme deploy --env staging</div>
+          <div><span class="tface">&gt;&lt;</span> <span class="err">missing API_URL</span></div>
+        </div>
+        <div class="home" role="img" aria-label="A phone home screen with the Acme app icon">
+          <figure><span class="ap n"></span><figcaption>Notes</figcaption></figure>
+          <figure><span class="ap q" id="appicon"><Q size={50} spec={{ expr: "lookUp", config: { ...QUIET, extras: { glint: true }, color: { body: "#FFFFFF", eye: "#2256F2" } } }} /></span><figcaption>Acme</figcaption></figure>
+          <figure><span class="ap k"></span><figcaption>Clock</figcaption></figure>
+        </div>
+        <div class="card footer-mock">
+          <div class="fake-lines"><i style="width:100%"></i><i style="width:70%"></i><i style="width:84%"></i></div>
+          <a class="made" href="#top"><Q size={16} spec={live()} />made with <b>Quirkling</b></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENTS -->
+  <section class="sec" id="agents">
+    <div class="sec-head">
+      <span class="sec-num">04 · For agents</span>
+      <h2>Hand it to your agent</h2>
+      <p class="muted">One prompt. It reads the spec, builds Quirkling for your stack and keeps going until the tests pass. A React template is coming.</p>
+    </div>
+    <div class="card prompt-card">
+      <div class="prompt-head">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>prompt.txt</span>
+        <span class="spacer"></span>
+        <a class="btn sm" href={PROMPT_PATH} {...ext}>Open <Icon name="arrow-up-right" size={14} /></a>
+        <button type="button" class="btn sm primary" data-copy-prompt><span class="label">Copy</span></button>
+      </div>
+      <pre id="prompt-preview" tabindex="0" aria-label="Prompt preview">{PROMPT}</pre>
+    </div>
+  </section>
+
+  <!-- SPEC -->
+  <section class="sec" id="spec">
+    <div class="sec-head">
+      <span class="sec-num">05 · Spec</span>
+      <h2>Same frames, every stack</h2>
+      <p class="muted">Build it in React, SwiftUI or a terminal. {checks} golden checks make sure it moves exactly like this one.</p>
+    </div>
+    <div class="card frames" id="frames">
+      <div class="frames-bar">
+        <div class="seg" role="group" aria-label="Scenario">
+          <button type="button" data-sc="0" aria-pressed="true">Success</button>
+          <button type="button" data-sc="1" aria-pressed="false">Five fast clicks</button>
+          <button type="button" data-sc="2" aria-pressed="false">Hide</button>
+        </div>
+        <span class="spacer"></span>
+        <span class="frames-clock" aria-hidden="true"><b id="fr-ms">0</b> ms</span>
+      </div>
+      <div class="renders">
+        <figure class="render"><div class="render-stage"><span class="q" id="fr-svg" style="--s:150px"></span></div><figcaption><span class="tag">SVG</span>in a browser</figcaption></figure>
+        <div class="equals" aria-hidden="true"><Icon name="equal" size={20} /></div>
+        <figure class="render"><div class="render-stage"><canvas id="fr-canvas" width="600" height="600" aria-hidden="true"></canvas></div><figcaption><span class="tag">Canvas</span>a different renderer</figcaption></figure>
+      </div>
+      <div class="film" id="film" role="group" aria-label="Golden frames"></div>
+      <p class="frames-note">Same input, same engine, same frames. A port passes only when it lands on every one of them.</p>
+    </div>
+    <div class="facts">
+      <span><b>{checks}/{checks}</b> checks pass</span>
+      <span><b>L0–L4</b> levels</span>
+      <span><b>120 Hz</b> fixed step</span>
+      <span><b>0</b> dependencies</span>
+      <span class="spacer"></span>
+      <a class="ext" href={SPEC_PATH} {...ext}>spec.md <Icon name="arrow-up-right" size={14} /></a>
+      <a class="ext" href="/llms.txt" {...ext}>llms.txt <Icon name="arrow-up-right" size={14} /></a>
+    </div>
+  </section>
+</main>
+<PageToaster client:idle />
+<div class="tab-hint" id="tab-hint" aria-hidden="true"><Icon name="arrow-up" /> Your tab is doing it too</div>
+
+<footer class="end">
+  <div class="wrap foot">
+    <span class="wordmark small-mark"><Q size={16} spec={live()} />Quirkling</span>
+    <span class="muted">Two eyes and a few springs. MIT.</span>
+    <span class="spacer"></span>
+    <nav aria-label="Footer">
+      <a href={SPEC_PATH} {...ext}>spec.md</a><a href={PROMPT_PATH} {...ext}>prompt.txt</a><a href="/llms.txt" {...ext}>llms.txt</a><a href={GITHUB} {...ext}>GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script>
+  import "../scripts/main.ts"
+</script>
+</Base>

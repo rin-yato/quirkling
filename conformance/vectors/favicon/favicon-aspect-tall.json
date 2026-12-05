@@ -1,0 +1,13 @@
+{
+  "id": "favicon-aspect-tall",
+  "kind": "favicon",
+  "level": "L0",
+  "features": ["favicon"],
+  "input": {"config":{"body":{"aspect":-0.6}}},
+  "expected": {
+    "grid": 32,
+    "body": {"x":2.961887,"y":0,"w":26.076225,"h":32,"roundness":0.5},
+    "eyes": [{"x":8,"y":10,"w":6,"h":6,"rx":3},{"x":18,"y":10,"w":6,"h":6,"rx":3}],
+    "ring": 0
+  }
+}

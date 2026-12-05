@@ -1,0 +1,15 @@
+{
+  "id": "long-press",
+  "title": "Long press: squeezed while held, boing on release",
+  "level": "L3",
+  "features": ["input","press"],
+  "options": {"seed":1,"hostSize":200},
+  "ticks": 240,
+  "events": [
+    {"tick":0,"type":"pointer","x":0,"y":20},
+    {"tick":0,"type":"enter"},
+    {"tick":12,"type":"down"},
+    {"tick":110,"type":"up"}
+  ],
+  "strip": [12,40,70,100,116,124,134,160]
+}

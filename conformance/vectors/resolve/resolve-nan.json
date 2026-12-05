@@ -1,0 +1,27 @@
+{
+  "id": "resolve-nan",
+  "kind": "resolve",
+  "level": "L0",
+  "features": ["resolve"],
+  "input": {"config":{"body":{"aspect":null}}},
+  "expected": {
+    "resolved": {
+      "spec": "0.1",
+      "name": "Quirkling",
+      "body": {"roundness":0.5,"aspect":0,"wobble":0},
+      "eyes": {"shape":"tall","size":0.19,"spacing":0.44,"height":0.43,"pupils":false},
+      "color": {"body":"#2256F2","eye":"#FFFFFF","glint":"#FFB800","accent":"#8D8A84"},
+      "extras": {"glint":false},
+      "behavior": {"follow":true,"blink":true,"scare":true,"sleepy":false,"idleMs":20000},
+      "springs": {
+        "body": {"k":380,"c":20},
+        "eye": {"k":620,"c":34},
+        "gaze": {"k":200,"c":24},
+        "soft": {"k":140,"c":18}
+      }
+    },
+    "adjusted": [{"path":"body.aspect","from":null,"to":0,"rule":"type"}],
+    "warnings": [],
+    "errors": []
+  }
+}

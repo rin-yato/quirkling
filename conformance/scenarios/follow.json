@@ -1,0 +1,20 @@
+{
+  "id": "follow",
+  "title": "Follow: pointer at 8 positions around the mascot",
+  "level": "L3",
+  "features": ["input","follow"],
+  "options": {"seed":1,"hostSize":200},
+  "config": {"behavior":{"scare":false}},
+  "ticks": 486,
+  "events": [
+    {"tick":6,"type":"pointer","x":320,"y":0},
+    {"tick":66,"type":"pointer","x":226,"y":141},
+    {"tick":126,"type":"pointer","x":0,"y":200},
+    {"tick":186,"type":"pointer","x":-226,"y":141},
+    {"tick":246,"type":"pointer","x":-320,"y":0},
+    {"tick":306,"type":"pointer","x":-226,"y":-141},
+    {"tick":366,"type":"pointer","x":0,"y":-200},
+    {"tick":426,"type":"pointer","x":226,"y":-141}
+  ],
+  "strip": [60,120,180,240,300,360,420,480]
+}

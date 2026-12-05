@@ -1,0 +1,11 @@
+{
+  "id": "look-tall-up-hide",
+  "title": "Look 'tall, up' (vpill, aspect -0.6): hide",
+  "level": "L2",
+  "features": ["acts","aspect"],
+  "config": {"body":{"aspect":-0.6},"eyes":{"height":0.3,"shape":"vpill","size":0.13}},
+  "options": {"seed":1},
+  "ticks": 420,
+  "events": [{"tick":0,"type":"react","name":"hide"}],
+  "strip": [0,60,120,180,240,300,360,420]
+}

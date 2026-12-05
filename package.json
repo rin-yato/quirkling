@@ -1,0 +1,25 @@
+{
+  "name": "quirkling",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "core",
+    "conformance",
+    "tools"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit -p .",
+    "goldens": "bun conformance/generate.ts",
+    "conformance": "bun conformance/cli/index.ts --runner \"bun core/runner.ts\"",
+    "spec": "bun spec/build.ts",
+    "strips": "bun tools/strips.ts",
+    "check": "bun run typecheck && bun test && bun run goldens && bun run spec && test -z \"$(git status --porcelain -- conformance/traces conformance/vectors spec)\" && bun run conformance",
+    "site:dev": "bun install --cwd site && bun run --cwd site dev",
+    "site:build": "bun install --cwd site && bun run --cwd site build"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.1.0",
+    "typescript": "^5.6.0"
+  }
+}

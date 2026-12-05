@@ -1,0 +1,10 @@
+{
+  "id": "act-squeeze",
+  "title": "Act: squeeze",
+  "level": "L2",
+  "features": ["acts","act:squeeze"],
+  "options": {"seed":1},
+  "ticks": 220,
+  "events": [{"tick":0,"type":"react","name":"squeeze"}],
+  "strip": [5,26,48,69,91,113]
+}

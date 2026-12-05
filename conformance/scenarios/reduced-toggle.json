@@ -1,0 +1,14 @@
+{
+  "id": "reduced-toggle",
+  "title": "Reduced motion switched on mid-hop: the hop stops on the ground",
+  "level": "L4",
+  "features": ["reduced","hop"],
+  "options": {"seed":1},
+  "ticks": 120,
+  "events": [
+    {"tick":0,"type":"react","name":"hop"},
+    {"tick":24,"type":"setReduced","value":true},
+    {"tick":80,"type":"setReduced","value":false}
+  ],
+  "strip": [0,12,20,24,28,60,90,120]
+}

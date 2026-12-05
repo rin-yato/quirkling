@@ -1,0 +1,10 @@
+{
+  "id": "act-loading",
+  "title": "Act: loading",
+  "level": "L2",
+  "features": ["acts","act:loading"],
+  "options": {"seed":1},
+  "ticks": 300,
+  "events": [{"tick":0,"type":"react","name":"loading"},{"tick":228,"type":"react","name":"loading"}],
+  "strip": [5,27,50,73,96,119,141,164]
+}

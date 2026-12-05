@@ -1,0 +1,10 @@
+{
+  "id": "act-lookUp",
+  "title": "Act: lookUp",
+  "level": "L2",
+  "features": ["acts","act:lookUp"],
+  "options": {"seed":1},
+  "ticks": 260,
+  "events": [{"tick":0,"type":"react","name":"lookUp"}],
+  "strip": [5,35,65,95]
+}

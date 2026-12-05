@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quirkling.dev/schema/config.v1.json",
+  "title": "Quirkling config (sparse), spec 0.1",
+  "description": "Every key is optional; absent keys take the spec defaults (spec/data/config.json). resolve() clamps out-of-range numbers instead of rejecting them, so the ranges here are informative.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "spec": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "roundness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "aspect": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "wobble": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "eyes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "enum": [
+            "tall",
+            "dot",
+            "vpill",
+            "hpill",
+            "ring"
+          ]
+        },
+        "size": {
+          "type": "number",
+          "minimum": 0.06,
+          "maximum": 0.3
+        },
+        "spacing": {
+          "type": "number",
+          "minimum": 0.18,
+          "maximum": 0.8
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 0.75
+        },
+        "pupils": {
+          "type": "boolean"
+        }
+      }
+    },
+    "color": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+        },
+        "eye": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+        },
+        "glint": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+        }
+      }
+    },
+    "extras": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "glint": {
+          "type": "boolean"
+        }
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "follow": {
+          "type": "boolean"
+        },
+        "blink": {
+          "type": "boolean"
+        },
+        "scare": {
+          "type": "boolean"
+        },
+        "sleepy": {
+          "type": "boolean"
+        },
+        "idleMs": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 3600000
+        }
+      }
+    }
+  }
+}

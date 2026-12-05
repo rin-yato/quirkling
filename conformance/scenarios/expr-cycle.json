@@ -1,0 +1,26 @@
+{
+  "id": "expr-cycle",
+  "title": "Every expression as the base expression, 40 ticks each",
+  "level": "L1",
+  "features": ["springs","expressions"],
+  "config": {"behavior":{"blink":false}},
+  "options": {"seed":1},
+  "ticks": 560,
+  "events": [
+    {"tick":0,"type":"setExpr","expr":"neutral"},
+    {"tick":40,"type":"setExpr","expr":"curious"},
+    {"tick":80,"type":"setExpr","expr":"happy"},
+    {"tick":120,"type":"setExpr","expr":"focused"},
+    {"tick":160,"type":"setExpr","expr":"surprised"},
+    {"tick":200,"type":"setExpr","expr":"wink"},
+    {"tick":240,"type":"setExpr","expr":"angry"},
+    {"tick":280,"type":"setExpr","expr":"worried"},
+    {"tick":320,"type":"setExpr","expr":"scared"},
+    {"tick":360,"type":"setExpr","expr":"sleepy"},
+    {"tick":400,"type":"setExpr","expr":"squeezed"},
+    {"tick":440,"type":"setExpr","expr":"lookUp"},
+    {"tick":480,"type":"setExpr","expr":"lookDown"},
+    {"tick":520,"type":"setExpr","expr":"thinking"}
+  ],
+  "strip": [39,79,119,159,199,239,279,319,359,399,439,479,519,559]
+}

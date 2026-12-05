@@ -1,0 +1,10 @@
+{
+  "id": "act-hop",
+  "title": "Act: hop",
+  "level": "L2",
+  "features": ["acts","act:hop"],
+  "options": {"seed":1},
+  "ticks": 120,
+  "events": [{"tick":0,"type":"react","name":"hop"}],
+  "strip": [5,10,15,21,26,32,37,42]
+}

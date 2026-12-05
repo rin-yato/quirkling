@@ -1,0 +1,13 @@
+{
+  "id": "favicon-edge-eyes",
+  "kind": "favicon",
+  "level": "L0",
+  "features": ["favicon"],
+  "input": {"config":{"eyes":{"size":0.3,"spacing":0.8,"height":0.75}}},
+  "expected": {
+    "grid": 32,
+    "body": {"x":0,"y":0,"w":32,"h":32,"roundness":0.5},
+    "eyes": [{"x":-2,"y":18,"w":10,"h":12,"rx":5},{"x":24,"y":18,"w":10,"h":12,"rx":5}],
+    "ring": 0
+  }
+}

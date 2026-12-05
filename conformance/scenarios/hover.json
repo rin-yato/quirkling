@@ -1,0 +1,15 @@
+{
+  "id": "hover",
+  "title": "Hover: curious, then happy after 1.1 s; leave",
+  "level": "L3",
+  "features": ["input","hover"],
+  "options": {"seed":1,"hostSize":200},
+  "ticks": 240,
+  "events": [
+    {"tick":6,"type":"pointer","x":-30,"y":10},
+    {"tick":6,"type":"enter"},
+    {"tick":200,"type":"leave"},
+    {"tick":200,"type":"pointer","x":-150,"y":40}
+  ],
+  "strip": [0,24,60,100,132,150,200,240]
+}

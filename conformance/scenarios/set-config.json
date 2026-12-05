@@ -1,0 +1,17 @@
+{
+  "id": "set-config",
+  "title": "setConfig mid-run: eye shape, roundness, blink off and on, follow off, an invalid config",
+  "level": "L2",
+  "features": ["config","blink","rng"],
+  "options": {"seed":3,"hostSize":200},
+  "ticks": 960,
+  "events": [
+    {"tick":0,"type":"pointer","x":150,"y":-60},
+    {"tick":120,"type":"setConfig","config":{"eyes":{"shape":"ring"},"body":{"roundness":0.2}}},
+    {"tick":240,"type":"setConfig","config":{"behavior":{"blink":false}}},
+    {"tick":480,"type":"setConfig","config":{"behavior":{"blink":true,"follow":false}}},
+    {"tick":600,"type":"setConfig","config":{"spec":"9.0","body":{"aspect":0.5}}},
+    {"tick":700,"type":"react","name":"success"}
+  ],
+  "strip": [100,130,300,500,610,720,760,960]
+}

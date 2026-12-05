@@ -1,0 +1,36 @@
+{
+  "id": "resolve-range-low",
+  "kind": "resolve",
+  "level": "L0",
+  "features": ["resolve"],
+  "input": {
+    "config": {"body":{"roundness":-1,"aspect":-3,"wobble":-1},"eyes":{"size":0,"spacing":0,"height":0}}
+  },
+  "expected": {
+    "resolved": {
+      "spec": "0.1",
+      "name": "Quirkling",
+      "body": {"roundness":0,"aspect":-1,"wobble":0},
+      "eyes": {"shape":"tall","size":0.06,"spacing":0.18,"height":0.2,"pupils":false},
+      "color": {"body":"#2256F2","eye":"#FFFFFF","glint":"#FFB800","accent":"#8D8A84"},
+      "extras": {"glint":false},
+      "behavior": {"follow":true,"blink":true,"scare":true,"sleepy":false,"idleMs":20000},
+      "springs": {
+        "body": {"k":380,"c":20},
+        "eye": {"k":620,"c":34},
+        "gaze": {"k":200,"c":24},
+        "soft": {"k":140,"c":18}
+      }
+    },
+    "adjusted": [
+      {"path":"body.roundness","from":-1,"to":0,"rule":"range"},
+      {"path":"body.aspect","from":-3,"to":-1,"rule":"range"},
+      {"path":"body.wobble","from":-1,"to":0,"rule":"range"},
+      {"path":"eyes.size","from":0,"to":0.06,"rule":"range"},
+      {"path":"eyes.spacing","from":0,"to":0.18,"rule":"range"},
+      {"path":"eyes.height","from":0,"to":0.2,"rule":"range"}
+    ],
+    "warnings": [],
+    "errors": []
+  }
+}

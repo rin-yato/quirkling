@@ -1,0 +1,20 @@
+{
+  "id": "ruling-annoy-midair",
+  "title": "Ruling: annoyed on a click mid-hop settles down smoothly",
+  "level": "L3",
+  "features": ["input","annoy","rulings"],
+  "options": {"seed":1,"hostSize":200},
+  "ticks": 240,
+  "events": [
+    {"tick":0,"type":"pointer","x":0,"y":20},
+    {"tick":4,"type":"down"},
+    {"tick":5,"type":"up"},
+    {"tick":10,"type":"down"},
+    {"tick":11,"type":"up"},
+    {"tick":16,"type":"down"},
+    {"tick":17,"type":"up"},
+    {"tick":40,"type":"down"},
+    {"tick":41,"type":"up"}
+  ],
+  "strip": [30,40,44,50,60,80,120,200]
+}

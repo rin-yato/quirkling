@@ -1,0 +1,16 @@
+{
+  "id": "look-pupils-follow",
+  "title": "Look 'pupils': follow and hover",
+  "level": "L3",
+  "features": ["input","follow","pupils"],
+  "config": {"eyes":{"pupils":true,"spacing":0.5},"behavior":{"scare":false}},
+  "options": {"seed":1,"hostSize":200},
+  "ticks": 300,
+  "events": [
+    {"tick":0,"type":"pointer","x":250,"y":-80},
+    {"tick":100,"type":"pointer","x":-250,"y":120},
+    {"tick":200,"type":"pointer","x":10,"y":10},
+    {"tick":200,"type":"enter"}
+  ],
+  "strip": [0,43,86,129,171,214,257,300]
+}

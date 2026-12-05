@@ -1,0 +1,13 @@
+{
+  "id": "favicon-eyes-hpill",
+  "kind": "favicon",
+  "level": "L0",
+  "features": ["favicon"],
+  "input": {"config":{"eyes":{"shape":"hpill"}}},
+  "expected": {
+    "grid": 32,
+    "body": {"x":0,"y":0,"w":32,"h":32,"roundness":0.5},
+    "eyes": [{"x":4,"y":12,"w":10,"h":4,"rx":2},{"x":18,"y":12,"w":10,"h":4,"rx":2}],
+    "ring": 0
+  }
+}

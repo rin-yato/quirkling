@@ -1,0 +1,10 @@
+{
+  "id": "act-hide",
+  "title": "Act: hide",
+  "level": "L2",
+  "features": ["acts","act:hide"],
+  "options": {"seed":1},
+  "ticks": 420,
+  "events": [{"tick":0,"type":"react","name":"hide"}],
+  "strip": [5,50,96,141,187,233,278,324]
+}

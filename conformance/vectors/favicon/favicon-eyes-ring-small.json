@@ -1,0 +1,13 @@
+{
+  "id": "favicon-eyes-ring-small",
+  "kind": "favicon",
+  "level": "L0",
+  "features": ["favicon"],
+  "input": {"config":{"eyes":{"shape":"ring","size":0.08}}},
+  "expected": {
+    "grid": 32,
+    "body": {"x":0,"y":0,"w":32,"h":32,"roundness":0.5},
+    "eyes": [{"x":6,"y":12,"w":4,"h":4,"rx":2},{"x":22,"y":12,"w":4,"h":4,"rx":2}],
+    "ring": 2
+  }
+}

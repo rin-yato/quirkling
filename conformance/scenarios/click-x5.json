@@ -1,0 +1,23 @@
+{
+  "id": "click-x5",
+  "title": "Rapid clicks (5 in 0.5 s): annoyed + growing shake",
+  "level": "L3",
+  "features": ["input","click","annoy","shake"],
+  "options": {"seed":1,"hostSize":200},
+  "ticks": 300,
+  "events": [
+    {"tick":0,"type":"pointer","x":0,"y":20},
+    {"tick":0,"type":"enter"},
+    {"tick":10,"type":"down"},
+    {"tick":13,"type":"up"},
+    {"tick":22,"type":"down"},
+    {"tick":25,"type":"up"},
+    {"tick":34,"type":"down"},
+    {"tick":37,"type":"up"},
+    {"tick":46,"type":"down"},
+    {"tick":49,"type":"up"},
+    {"tick":58,"type":"down"},
+    {"tick":61,"type":"up"}
+  ],
+  "strip": [10,30,50,60,70,82,100,140]
+}

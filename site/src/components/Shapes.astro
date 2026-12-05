@@ -1,0 +1,40 @@
+---
+/** "Any shape": one live mascot morphing between bodies. Server-renders the stage and the tiles; the script animates. */
+import { LOOKS, stageSVG, thumbSVG } from "../scripts/shapes"
+import "../styles/shapes.css"
+---
+<section class="sec" id="shapes" data-shapes>
+  <div class="sec-head">
+    <span class="sec-num">02 · Any shape</span>
+    <h2>Not really a square</h2>
+    <p class="muted">Two eyes are the only rule. Pick a body.</p>
+  </div>
+  <div class="shape-play">
+    <div class="well shape-stage">
+      <button type="button" class="shape-poke" aria-label="Quirkling as Square. Press for the next shape." set:html={stageSVG()} />
+      <div class="shape-status" aria-hidden="true">shape <b data-shape-name>{LOOKS[0].label}</b></div>
+    </div>
+    <div class="card shape-card">
+      <div class="shape-card-head">
+        <span class="shape-count">{LOOKS.length} bodies, one face</span>
+        <button type="button" class="shape-shuffle" aria-pressed="true">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h2.2c1.4 0 2.2.6 3 1.8l1.6 2.4c.8 1.2 1.6 1.8 3 1.8H14M12 8.5l2 2-2 2M2 10.5h2.2c.9 0 1.5-.3 2-.8M9.8 5.3c.5-.5 1.1-.8 2-.8H14M12 2.5l2 2-2 2" /></svg>
+          <span>Shuffle</span>
+        </button>
+      </div>
+      <div class="shape-grid" role="group" aria-label="Shapes">
+        {LOOKS.map((l, i) => (
+          <button type="button" class="shape-tile" data-look={l.id} aria-pressed={String(i === 0)}>
+            <span class="shape-thumb" set:html={thumbSVG(l)} />
+            <span class="shape-label">{l.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountShapes } from "../scripts/shapes"
+  for (const el of document.querySelectorAll<HTMLElement>("[data-shapes]")) mountShapes(el)
+</script>

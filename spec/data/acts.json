@@ -1,0 +1,343 @@
+{
+  "$comment": "Normative act timelines. Ops at t=0 run inline, in order. Ops at t>0 become seq timers scheduled when the act starts (due = start + ticks(t)), fired FIFO. Ops with motion:true are skipped while reduced motion is on. If 'reduced' is present and reduced motion is on, it replaces 'ops'.",
+  "order": [
+    "hop",
+    "hide",
+    "scared",
+    "curious",
+    "focused",
+    "surprised",
+    "wink",
+    "lookUp",
+    "lookDown",
+    "lookAround",
+    "loading",
+    "thinking",
+    "success",
+    "error",
+    "angry",
+    "squeeze",
+    "sleepy"
+  ],
+  "showDefaultMs": 1800,
+  "acts": {
+    "hop": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "hop",
+          "power": 1
+        }
+      ]
+    },
+    "hide": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "cancelSeq"
+        },
+        {
+          "t": 0,
+          "op": "actSet",
+          "values": {
+            "sy": 0.9,
+            "sx": 1.05
+          }
+        },
+        {
+          "t": 110,
+          "op": "actClear",
+          "keys": [
+            "sx",
+            "sy"
+          ]
+        },
+        {
+          "t": 110,
+          "op": "actSet",
+          "values": {
+            "y": 98
+          }
+        },
+        {
+          "t": 1100,
+          "op": "actSet",
+          "values": {
+            "y": 44
+          }
+        },
+        {
+          "t": 1100,
+          "op": "show",
+          "expr": "curious",
+          "ms": 2200
+        },
+        {
+          "t": 1500,
+          "op": "gaze",
+          "x": -1,
+          "y": -0.3
+        },
+        {
+          "t": 2050,
+          "op": "gaze",
+          "x": 1,
+          "y": -0.3
+        },
+        {
+          "t": 2600,
+          "op": "gaze",
+          "clear": true
+        },
+        {
+          "t": 2600,
+          "op": "actClear"
+        },
+        {
+          "t": 2720,
+          "op": "hop",
+          "power": 0.5
+        }
+      ],
+      "reduced": [
+        {
+          "t": 0,
+          "op": "cancelSeq"
+        },
+        {
+          "t": 0,
+          "op": "show",
+          "expr": "worried",
+          "ms": 1500
+        }
+      ]
+    },
+    "scared": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "scareCooldown",
+          "ms": 2200
+        },
+        {
+          "t": 0,
+          "op": "layer",
+          "name": "scare",
+          "expr": "scared",
+          "ms": 1300
+        },
+        {
+          "t": 0,
+          "op": "duck",
+          "motion": true
+        },
+        {
+          "t": 0,
+          "op": "tremble",
+          "ms": 1100,
+          "motion": true
+        },
+        {
+          "t": 1300,
+          "op": "actClear",
+          "keys": [
+            "y"
+          ],
+          "motion": true
+        }
+      ]
+    },
+    "curious": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "show",
+          "expr": "curious",
+          "ms": 1800
+        }
+      ]
+    },
+    "focused": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "show",
+          "expr": "focused",
+          "ms": 1800
+        }
+      ]
+    },
+    "surprised": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "show",
+          "expr": "surprised",
+          "ms": 1400
+        },
+        {
+          "t": 0,
+          "op": "hop",
+          "power": 0.35
+        }
+      ]
+    },
+    "wink": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "show",
+          "expr": "wink",
+          "ms": 900
+        }
+      ]
+    },
+    "lookUp": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "show",
+          "expr": "lookUp",
+          "ms": 1800
+        }
+      ]
+    },
+    "lookDown": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "show",
+          "expr": "lookDown",
+          "ms": 1800
+        }
+      ]
+    },
+    "lookAround": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "cancelSeq"
+        },
+        {
+          "t": 0,
+          "op": "gaze",
+          "x": -1,
+          "y": 0
+        },
+        {
+          "t": 520,
+          "op": "gaze",
+          "x": 1,
+          "y": -0.2
+        },
+        {
+          "t": 1100,
+          "op": "gaze",
+          "x": 0.3,
+          "y": -1
+        },
+        {
+          "t": 1600,
+          "op": "gaze",
+          "clear": true
+        },
+        {
+          "t": 1600,
+          "op": "blink",
+          "double": false
+        }
+      ]
+    },
+    "loading": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "loopToggle",
+          "loop": "loading"
+        }
+      ]
+    },
+    "thinking": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "loopToggle",
+          "loop": "thinking"
+        }
+      ]
+    },
+    "success": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "show",
+          "expr": "happy",
+          "ms": 1600
+        },
+        {
+          "t": 0,
+          "op": "hop",
+          "power": 0.8
+        },
+        {
+          "t": 0,
+          "op": "twinkle"
+        }
+      ]
+    },
+    "error": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "show",
+          "expr": "worried",
+          "ms": 1800
+        },
+        {
+          "t": 120,
+          "op": "shake",
+          "amp": 4.5,
+          "ms": 520
+        }
+      ]
+    },
+    "angry": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "layer",
+          "name": "angry",
+          "expr": "angry",
+          "ms": 1600
+        },
+        {
+          "t": 0,
+          "op": "shake",
+          "amp": 4.5,
+          "ms": 460
+        }
+      ]
+    },
+    "squeeze": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "press",
+          "forced": true
+        },
+        {
+          "t": 900,
+          "op": "release"
+        }
+      ]
+    },
+    "sleepy": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "sleep"
+        }
+      ]
+    }
+  }
+}

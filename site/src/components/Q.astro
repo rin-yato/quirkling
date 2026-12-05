@@ -1,0 +1,15 @@
+---
+/** A mascot. The resting pose is rendered here (no layout shift); the page script brings it to life. */
+import { create, pose, renderSVG } from "../../../core/src"
+import { nextId, type MascotSpec } from "../lib/mascot"
+
+interface Props { size: number; spec?: MascotSpec; id?: string; label?: string; class?: string; style?: string }
+const { size, spec = {}, id = nextId(), label, class: cls, style = "" } = Astro.props
+const interactive = spec.interactive ?? false
+const s = create(spec.config ?? {}, { seed: spec.seed ?? 1, expr: spec.expr, loop: spec.loop ?? null, interactive, peek: spec.peek, hostSize: size })
+const svg = renderSVG(s.cfg, pose(s), { id: id + "-clip" })
+const a11y = interactive
+  ? { role: "button", tabindex: 0, "aria-label": label ?? "Quirkling. Press to make it hop." }
+  : { "aria-hidden": "true" }
+---
+<span class:list={["q", cls]} id={id} data-q={JSON.stringify({ ...spec, interactive })} style={`--s:${size}px;${style}`} {...a11y} set:html={svg} />

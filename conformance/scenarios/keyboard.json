@@ -1,0 +1,16 @@
+{
+  "id": "keyboard",
+  "title": "Keyboard: Enter on keydown, Space on keyup, repeats ignored",
+  "level": "L3",
+  "features": ["input","keyboard"],
+  "options": {"seed":1,"hostSize":200},
+  "ticks": 300,
+  "events": [
+    {"tick":6,"type":"key","key":"Enter","phase":"down"},
+    {"tick":40,"type":"key","key":"Enter","phase":"down","repeat":true},
+    {"tick":44,"type":"key","key":"Enter","phase":"up"},
+    {"tick":160,"type":"key","key":" ","phase":"down"},
+    {"tick":172,"type":"key","key":" ","phase":"up"}
+  ],
+  "strip": [6,20,40,60,160,176,190,220]
+}

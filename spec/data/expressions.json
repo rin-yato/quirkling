@@ -1,0 +1,227 @@
+{
+  "$comment": "Normative. Eye keys apply per eye (r is mirrored: + lowers the inner corner). Body keys merge into body targets. Gaze is in -1..1 of the eye travel.",
+  "priority": [
+    "press",
+    "scare",
+    "angry",
+    "show",
+    "loop",
+    "wake",
+    "hover",
+    "sleep",
+    "base"
+  ],
+  "eyeRest": {
+    "sx": 1,
+    "sy": 1,
+    "r": 0,
+    "dx": 0,
+    "dy": 0,
+    "hap": 0,
+    "sc": 1
+  },
+  "bodyRest": {
+    "x": 0,
+    "y": 0,
+    "sx": 1,
+    "sy": 1,
+    "r": 0
+  },
+  "expressions": {
+    "neutral": {},
+    "curious": {
+      "L": {
+        "sc": 0.92,
+        "dy": 0.8
+      },
+      "R": {
+        "sc": 1.22,
+        "dy": -2.4
+      },
+      "body": {
+        "r": -4,
+        "y": -2
+      },
+      "gaze": {
+        "x": 0.35,
+        "y": -0.45
+      }
+    },
+    "happy": {
+      "L": {
+        "hap": 1
+      },
+      "R": {
+        "hap": 1
+      },
+      "body": {
+        "sy": 1.03,
+        "sx": 0.985
+      }
+    },
+    "focused": {
+      "L": {
+        "sy": 0.42,
+        "dy": 1.4
+      },
+      "R": {
+        "sy": 0.42,
+        "dy": 1.4
+      },
+      "gaze": {
+        "x": 0,
+        "y": 0.3
+      }
+    },
+    "surprised": {
+      "L": {
+        "sc": 1.4
+      },
+      "R": {
+        "sc": 1.4
+      },
+      "body": {
+        "sy": 1.04,
+        "sx": 0.975
+      }
+    },
+    "wink": {
+      "L": {
+        "sc": 1.06
+      },
+      "R": {
+        "hap": 1
+      },
+      "body": {
+        "r": -3
+      }
+    },
+    "angry": {
+      "L": {
+        "sy": 0.42,
+        "sx": 1.12,
+        "r": 22,
+        "dy": 1.6
+      },
+      "R": {
+        "sy": 0.42,
+        "sx": 1.12,
+        "r": 22,
+        "dy": 1.6
+      },
+      "body": {
+        "sx": 1.05,
+        "sy": 0.96
+      }
+    },
+    "worried": {
+      "L": {
+        "sy": 0.5,
+        "sx": 1.12,
+        "r": -24,
+        "dy": 1.8
+      },
+      "R": {
+        "sy": 0.5,
+        "sx": 1.12,
+        "r": -24,
+        "dy": 1.8
+      },
+      "gaze": {
+        "x": 0,
+        "y": 0.5
+      },
+      "body": {
+        "sy": 0.97,
+        "sx": 1.015
+      }
+    },
+    "scared": {
+      "L": {
+        "sc": 1.45,
+        "sy": 1.12
+      },
+      "R": {
+        "sc": 1.45,
+        "sy": 1.12
+      },
+      "body": {
+        "sx": 0.86,
+        "sy": 0.82
+      }
+    },
+    "sleepy": {
+      "L": {
+        "sy": 0.1,
+        "dy": 3
+      },
+      "R": {
+        "sy": 0.1,
+        "dy": 3
+      },
+      "gaze": {
+        "x": 0,
+        "y": 0.6
+      }
+    },
+    "squeezed": {
+      "L": {
+        "sy": 0.3,
+        "sx": 1.25
+      },
+      "R": {
+        "sy": 0.3,
+        "sx": 1.25
+      },
+      "body": {
+        "sx": 1.32,
+        "sy": 0.56
+      }
+    },
+    "lookUp": {
+      "gaze": {
+        "x": 0.15,
+        "y": -1
+      }
+    },
+    "lookDown": {
+      "gaze": {
+        "x": 0,
+        "y": 1
+      }
+    },
+    "thinking": {
+      "L": {
+        "sy": 0.78,
+        "dy": -0.4
+      },
+      "R": {
+        "sc": 1.12,
+        "dy": -1.6
+      },
+      "gaze": {
+        "x": 0.75,
+        "y": -0.9
+      },
+      "body": {
+        "r": 3
+      }
+    }
+  },
+  "terminal": {
+    "neutral": "••",
+    "curious": "•°",
+    "happy": "^^",
+    "focused": "--",
+    "surprised": "°°",
+    "wink": "•^",
+    "angry": "><",
+    "worried": "><",
+    "scared": "°°",
+    "sleepy": "--",
+    "squeezed": "><",
+    "lookUp": "••",
+    "lookDown": "••",
+    "thinking": "••"
+  }
+}

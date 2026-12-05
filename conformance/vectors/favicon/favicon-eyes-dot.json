@@ -1,0 +1,13 @@
+{
+  "id": "favicon-eyes-dot",
+  "kind": "favicon",
+  "level": "L0",
+  "features": ["favicon"],
+  "input": {"config":{"eyes":{"shape":"dot"}}},
+  "expected": {
+    "grid": 32,
+    "body": {"x":0,"y":0,"w":32,"h":32,"roundness":0.5},
+    "eyes": [{"x":4,"y":10,"w":8,"h":8,"rx":4},{"x":20,"y":10,"w":8,"h":8,"rx":4}],
+    "ring": 0
+  }
+}

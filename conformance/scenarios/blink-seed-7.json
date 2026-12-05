@@ -1,0 +1,10 @@
+{
+  "id": "blink-seed-7",
+  "title": "Idle blinking for 12 s (seed 7)",
+  "level": "L2",
+  "features": ["blink","rng"],
+  "options": {"seed":7},
+  "ticks": 1440,
+  "sample": 2,
+  "events": []
+}

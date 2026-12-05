@@ -1,0 +1,8 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+- Spec v0.1 draft (chapters 1–15) with normative data in `spec/data/`, generated into `spec/SPEC.md`.
+- Reference core: a deterministic 120 Hz engine (seeded PRNG, one timer queue, fixed-step hop), pose, SVG renderer, `resolve()` and favicon derivation.
+- Conformance v0.1: scenarios, vectors, golden traces, the runner protocol and the `quirkling-conformance` CLI.
+- Rulings that differ from the original glim.js prototype: `spec/src/99-changes-from-glim.md`.
+- Homepage in `site/`: 17 live moods, an "Any shape" morpher, in-app demos (favicon, loading and empty states, toasts, chat), the agent prompt, and `/spec.md`, `/prompt.txt`, `/llms.txt`, `/llms-full.txt`.

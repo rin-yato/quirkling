@@ -1,0 +1,10 @@
+{
+  "id": "loop-option-loading",
+  "title": "Created in the loading loop; stopped with setLoop",
+  "level": "L2",
+  "features": ["loops"],
+  "options": {"seed":1,"loop":"loading"},
+  "ticks": 300,
+  "events": [{"tick":240,"type":"setLoop","loop":null}],
+  "strip": [0,43,86,129,171,214,257,300]
+}

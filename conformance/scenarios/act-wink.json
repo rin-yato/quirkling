@@ -1,0 +1,10 @@
+{
+  "id": "act-wink",
+  "title": "Act: wink",
+  "level": "L2",
+  "features": ["acts","act:wink"],
+  "options": {"seed":1},
+  "ticks": 150,
+  "events": [{"tick":0,"type":"react","name":"wink"}],
+  "strip": [5,29,53,77]
+}

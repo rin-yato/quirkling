@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quirkling.dev/schema/trace.v1.json",
+  "title": "One line of a JSONL trace",
+  "description": "Line 1 is the header; every following line is a sample of the state after t steps. c lists channel positions in header.channels order; p lists pose values in header.pose order.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "spec",
+        "scenario",
+        "hz",
+        "sample",
+        "ticks",
+        "channels",
+        "pose"
+      ],
+      "properties": {
+        "type": {
+          "const": "header"
+        },
+        "spec": {
+          "type": "string"
+        },
+        "scenario": {
+          "type": "string"
+        },
+        "hz": {
+          "const": 120
+        },
+        "sample": {
+          "type": "integer"
+        },
+        "ticks": {
+          "type": "integer"
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 24,
+          "maxItems": 24
+        },
+        "pose": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 38,
+          "maxItems": 38
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "mood",
+        "c",
+        "p"
+      ],
+      "properties": {
+        "t": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mood": {
+          "type": "string"
+        },
+        "c": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 24,
+          "maxItems": 24
+        },
+        "p": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 38,
+          "maxItems": 38
+        }
+      }
+    }
+  ]
+}

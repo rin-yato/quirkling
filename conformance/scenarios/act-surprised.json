@@ -1,0 +1,10 @@
+{
+  "id": "act-surprised",
+  "title": "Act: surprised",
+  "level": "L2",
+  "features": ["acts","act:surprised"],
+  "options": {"seed":1},
+  "ticks": 200,
+  "events": [{"tick":0,"type":"react","name":"surprised"}],
+  "strip": [5,14,24,33,43,53]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "act-lookAround",
+  "title": "Act: lookAround",
+  "level": "L2",
+  "features": ["acts","act:lookAround"],
+  "options": {"seed":1},
+  "ticks": 240,
+  "events": [{"tick":0,"type":"react","name":"lookAround"}],
+  "strip": [5,32,60,87,115,143,170,198]
+}

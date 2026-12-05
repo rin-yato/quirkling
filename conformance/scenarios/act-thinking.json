@@ -1,0 +1,10 @@
+{
+  "id": "act-thinking",
+  "title": "Act: thinking",
+  "level": "L2",
+  "features": ["acts","act:thinking"],
+  "options": {"seed":1},
+  "ticks": 360,
+  "events": [{"tick":0,"type":"react","name":"thinking"},{"tick":288,"type":"react","name":"thinking"}],
+  "strip": [5,31,57,84,110,137,163,189]
+}

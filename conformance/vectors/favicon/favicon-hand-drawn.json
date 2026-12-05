@@ -1,0 +1,13 @@
+{
+  "id": "favicon-hand-drawn",
+  "kind": "favicon",
+  "level": "L0",
+  "features": ["favicon"],
+  "input": {"config":{"body":{"wobble":0.7,"roundness":0.62}}},
+  "expected": {
+    "grid": 32,
+    "body": {"x":0,"y":0,"w":32,"h":32,"roundness":0.62},
+    "eyes": [{"x":6,"y":10,"w":6,"h":8,"rx":3},{"x":20,"y":10,"w":6,"h":8,"rx":3}],
+    "ring": 0
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "act-focused",
+  "title": "Act: focused",
+  "level": "L2",
+  "features": ["acts","act:focused"],
+  "options": {"seed":1},
+  "ticks": 260,
+  "events": [{"tick":0,"type":"react","name":"focused"}],
+  "strip": [5,41,77,113]
+}

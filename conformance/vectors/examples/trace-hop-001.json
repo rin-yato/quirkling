@@ -1,0 +1,29 @@
+{
+  "id": "trace-hop-001",
+  "kind": "trace",
+  "level": "L2",
+  "features": ["acts","hop"],
+  "source": "spec/src/08-acts.md",
+  "input": {
+    "scenario": {
+      "id": "hop-example",
+      "ticks": 60,
+      "options": {"seed":1},
+      "config": {"behavior":{"blink":false}},
+      "events": [{"tick":0,"type":"react","name":"hop"}]
+    },
+    "at": [1,11,12,20,36,44,60],
+    "fields": ["sy","sx","root.ty"]
+  },
+  "expected": {
+    "rows": [
+      {"t":1,"mood":"neutral","sy":0.996306,"sx":1.002375,"root.ty":0},
+      {"t":11,"mood":"neutral","sy":0.887106,"sx":1.072575,"root.ty":0},
+      {"t":12,"mood":"neutral","sy":0.911689,"sx":1.053654,"root.ty":-2.638034},
+      {"t":20,"mood":"neutral","sy":1.069712,"sx":0.942856,"root.ty":-17.242302},
+      {"t":36,"mood":"neutral","sy":1.034225,"sx":0.977431,"root.ty":-11.784172},
+      {"t":44,"mood":"neutral","sy":0.951789,"sx":1.037118,"root.ty":0},
+      {"t":60,"mood":"neutral","sy":0.976005,"sx":1.01716,"root.ty":0}
+    ]
+  }
+}

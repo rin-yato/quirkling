@@ -1,0 +1,77 @@
+{
+  "$comment": "Normative config defaults and v0.1 ranges. resolve() starts from 'defaults', applies the sparse user config, then clamps to 'ranges' and checks 'enums'. Containment clamps arrive in v0.2 (P4).",
+  "defaults": {
+    "spec": "0.1",
+    "name": "Quirkling",
+    "body": {
+      "roundness": 0.5,
+      "aspect": 0,
+      "wobble": 0
+    },
+    "eyes": {
+      "shape": "tall",
+      "size": 0.19,
+      "spacing": 0.44,
+      "height": 0.43,
+      "pupils": false
+    },
+    "color": {
+      "body": "#2256F2",
+      "eye": "#FFFFFF",
+      "glint": "#FFB800",
+      "accent": "#8D8A84"
+    },
+    "extras": {
+      "glint": false
+    },
+    "behavior": {
+      "follow": true,
+      "blink": true,
+      "scare": true,
+      "sleepy": false,
+      "idleMs": 20000
+    }
+  },
+  "ranges": {
+    "body.roundness": [
+      0,
+      1
+    ],
+    "body.aspect": [
+      -1,
+      1
+    ],
+    "body.wobble": [
+      0,
+      1
+    ],
+    "eyes.size": [
+      0.06,
+      0.3
+    ],
+    "eyes.spacing": [
+      0.18,
+      0.8
+    ],
+    "eyes.height": [
+      0.2,
+      0.75
+    ],
+    "behavior.idleMs": [
+      1000,
+      3600000
+    ]
+  },
+  "enums": {
+    "eyes.shape": [
+      "tall",
+      "dot",
+      "vpill",
+      "hpill",
+      "ring"
+    ]
+  },
+  "integers": [
+    "behavior.idleMs"
+  ]
+}

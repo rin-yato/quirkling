@@ -1,0 +1,10 @@
+{
+  "id": "act-curious",
+  "title": "Act: curious",
+  "level": "L2",
+  "features": ["acts","act:curious"],
+  "options": {"seed":1},
+  "ticks": 260,
+  "events": [{"tick":0,"type":"react","name":"curious"}],
+  "strip": [5,41,77,113]
+}

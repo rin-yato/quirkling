@@ -1,0 +1,65 @@
+/* "Any shape" section. Tokens from site.css. */
+.shape-play { display: grid; grid-template-columns: 1fr 380px; gap: 16px; align-items: stretch; }
+.shape-stage { position: relative; height: 480px; display: grid; place-items: center; overflow: hidden; }
+.shape-poke {
+  width: 300px; height: 300px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 32%;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+}
+.shape-poke:focus-visible { outline-offset: -14px; border-radius: 32%; }
+.shape-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.shape-float { filter: drop-shadow(0 6px 10px oklch(0.3 0.012 70 / 0.12)); }
+.dark .shape-float { filter: drop-shadow(0 8px 14px oklch(0 0 0 / 0.26)); }
+.shape-ground { fill: var(--ink); fill-opacity: 0.07; }
+.dark .shape-ground { fill: #000; fill-opacity: 0.3; }
+.shape-bubble { stroke: var(--ink-3); }
+.shape-status { position: absolute; left: 18px; bottom: 14px; font: 12px var(--mono); color: var(--ink-3); }
+.shape-status b { color: var(--ink); font-weight: 500; }
+
+.shape-card { padding: 18px; display: grid; gap: 14px; align-content: start; }
+.shape-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.shape-count { font: 12px var(--mono); color: var(--ink-3); }
+.shape-shuffle {
+  display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--stage); color: var(--ink-2);
+  padding: 5px 11px 5px 9px; border-radius: 999px; font-size: 13px; cursor: pointer;
+  transition: background 150ms, color 150ms, transform 100ms var(--ease-out);
+}
+.shape-shuffle svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.shape-shuffle:hover { background: var(--surface-3); color: var(--ink); }
+.shape-shuffle[aria-pressed="true"] { background: var(--inverse); color: var(--on-inverse); }
+.shape-shuffle:active, .shape-tile:active { transform: scale(0.96); }
+
+.shape-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.shape-tile {
+  border: 0; background: var(--stage); border-radius: 12px; padding: 10px 4px 7px; display: grid; justify-items: center; gap: 4px;
+  cursor: pointer; font-size: 11.5px; color: var(--ink-2);
+  transition: background 150ms, box-shadow 150ms, color 150ms, transform 100ms var(--ease-out);
+}
+.shape-tile:hover { background: var(--surface-3); color: var(--ink); }
+.shape-tile[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--brand); color: var(--ink); }
+.shape-thumb { display: block; width: 46px; height: 46px; transition: transform 250ms var(--ease-out); }
+.shape-thumb svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.shape-tile:hover .shape-thumb { transform: translateY(-2px) rotate(-4deg); }
+.shape-tile[aria-pressed="true"] .shape-thumb { transform: scale(1.06); }
+.dark .shape-tile[data-look="cat"] .shape-s0 { stop-color: #5A5663; }
+.dark .shape-tile[data-look="cat"] .shape-s1 { stop-color: #5A5663; }
+
+@supports (corner-shape: squircle) {
+  .shape-tile { corner-shape: squircle; border-radius: 18px; }
+}
+
+@media (max-width: 980px) {
+  .shape-play { grid-template-columns: 1fr; }
+  .shape-stage { height: 400px; }
+}
+@media (max-width: 600px) {
+  .shape-stage { height: 340px; }
+  .shape-poke { width: 260px; height: 260px; }
+  .shape-card { padding: 14px; }
+  .shape-grid { gap: 5px; }
+  .shape-tile { padding: 8px 2px 6px; font-size: 11px; }
+  .shape-thumb { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shape-tile, .shape-shuffle, .shape-thumb { transition: none; }
+}
+.reduced .shape-tile, .reduced .shape-shuffle, .reduced .shape-thumb { transition: none; }

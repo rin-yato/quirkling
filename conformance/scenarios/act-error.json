@@ -1,0 +1,10 @@
+{
+  "id": "act-error",
+  "title": "Act: error",
+  "level": "L2",
+  "features": ["acts","act:error"],
+  "options": {"seed":1},
+  "ticks": 280,
+  "events": [{"tick":0,"type":"react","name":"error"}],
+  "strip": [5,13,21,30,38,47,55,63]
+}

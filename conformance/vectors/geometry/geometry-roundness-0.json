@@ -1,0 +1,29 @@
+{
+  "id": "geometry-roundness-0",
+  "kind": "geometry",
+  "level": "L0",
+  "features": ["geometry"],
+  "input": {"config":{"body":{"roundness":0}}},
+  "expected": {
+    "cx": 50,
+    "bottom": 92,
+    "w": 80,
+    "h": 80,
+    "top": 12,
+    "d": 15.2,
+    "ew": 13.072,
+    "eh": 17.48,
+    "stroke": 0,
+    "ex": 17.6,
+    "ey": 46.4,
+    "mgx": 7,
+    "mgy": 6,
+    "ring": false,
+    "pupils": false,
+    "eyes": [
+      {"x":25.864,"y":37.66,"w":13.072,"h":17.48,"rx":6.536},
+      {"x":61.064,"y":37.66,"w":13.072,"h":17.48,"rx":6.536}
+    ],
+    "body": [[10,12],[90,12],[90,92],[10,92]]
+  }
+}

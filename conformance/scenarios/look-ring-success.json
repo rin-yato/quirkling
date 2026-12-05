@@ -1,0 +1,11 @@
+{
+  "id": "look-ring-success",
+  "title": "Look 'ring eyes': success",
+  "level": "L2",
+  "features": ["acts","ring","glint"],
+  "config": {"eyes":{"shape":"ring","size":0.17}},
+  "options": {"seed":1},
+  "ticks": 240,
+  "events": [{"tick":0,"type":"react","name":"success"}],
+  "strip": [0,34,69,103,137,171,206,240]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "act-sleepy",
+  "title": "Act: sleepy",
+  "level": "L2",
+  "features": ["acts","act:sleepy"],
+  "options": {"seed":1},
+  "ticks": 480,
+  "events": [{"tick":0,"type":"react","name":"sleepy"},{"tick":360,"type":"activity"}],
+  "strip": [5,65,125,185]
+}

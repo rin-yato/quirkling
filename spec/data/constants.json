@@ -1,0 +1,442 @@
+{
+  "$comment": "Normative constants. Times in ms (converted to ticks with ticks(ms) = ceil(3*ms/25)), lengths in u (the 100x100 box), angles in degrees, pointer values in host px and px/ms.",
+  "clock": {
+    "hz": 120
+  },
+  "rng": {
+    "algorithm": "xorshift32",
+    "zeroSeedReplacement": 1831565813,
+    "defaultSeed": 1
+  },
+  "springs": {
+    "restEpsilon": 0.002,
+    "sets": {
+      "body": {
+        "k": 380,
+        "c": 20
+      },
+      "eye": {
+        "k": 620,
+        "c": 34
+      },
+      "gaze": {
+        "k": 200,
+        "c": 24
+      },
+      "soft": {
+        "k": 140,
+        "c": 18
+      }
+    },
+    "channels": [
+      [
+        "x",
+        "body",
+        0
+      ],
+      [
+        "y",
+        "body",
+        0
+      ],
+      [
+        "sx",
+        "body",
+        1
+      ],
+      [
+        "sy",
+        "body",
+        1
+      ],
+      [
+        "r",
+        "body",
+        0
+      ],
+      [
+        "gx",
+        "gaze",
+        0
+      ],
+      [
+        "gy",
+        "gaze",
+        0
+      ],
+      [
+        "gs",
+        "eye",
+        1
+      ],
+      [
+        "go",
+        "soft",
+        0
+      ],
+      [
+        "do",
+        "soft",
+        0
+      ],
+      [
+        "ds",
+        "soft",
+        0
+      ],
+      [
+        "Lsx",
+        "eye",
+        1
+      ],
+      [
+        "Lsy",
+        "eye",
+        1
+      ],
+      [
+        "Lr",
+        "eye",
+        0
+      ],
+      [
+        "Ldx",
+        "eye",
+        0
+      ],
+      [
+        "Ldy",
+        "eye",
+        0
+      ],
+      [
+        "Lhap",
+        "eye",
+        0
+      ],
+      [
+        "Lsc",
+        "eye",
+        1
+      ],
+      [
+        "Rsx",
+        "eye",
+        1
+      ],
+      [
+        "Rsy",
+        "eye",
+        1
+      ],
+      [
+        "Rr",
+        "eye",
+        0
+      ],
+      [
+        "Rdx",
+        "eye",
+        0
+      ],
+      [
+        "Rdy",
+        "eye",
+        0
+      ],
+      [
+        "Rhap",
+        "eye",
+        0
+      ],
+      [
+        "Rsc",
+        "eye",
+        1
+      ]
+    ]
+  },
+  "geometry": {
+    "base": 80,
+    "cx": 50,
+    "bottom": 92,
+    "clipBottom": 100,
+    "aspectK": 0.17,
+    "shapeN": {
+      "at0": 40,
+      "at05": 4.6,
+      "at1": 2.3
+    },
+    "rectBelow": 0.01,
+    "polylineN": 144,
+    "wobble": {
+      "amp": 0.032,
+      "terms": [
+        [
+          1,
+          3,
+          1.1
+        ],
+        [
+          0.55,
+          5,
+          0.3
+        ],
+        [
+          0.35,
+          9,
+          2.2
+        ]
+      ]
+    },
+    "eyes": {
+      "tall": {
+        "w": 0.86,
+        "h": 1.15
+      },
+      "dot": {
+        "w": 1,
+        "h": 1
+      },
+      "vpill": {
+        "w": 0.72,
+        "h": 1.5
+      },
+      "hpill": {
+        "w": 1.55,
+        "h": 0.62
+      },
+      "ring": {
+        "w": 1.12,
+        "h": 1.12
+      },
+      "ringStroke": {
+        "min": 2,
+        "k": 0.27
+      },
+      "pupils": {
+        "size": 1.35,
+        "pupil": 0.48,
+        "travel": 0.2
+      }
+    },
+    "margins": {
+      "maxX": 7,
+      "maxY": 6,
+      "padX": 0.07,
+      "padY": 0.08,
+      "clampPad": 0.5
+    },
+    "arc": {
+      "widthK": 1.15,
+      "ehK": 0.9,
+      "strokeMin": 2.4,
+      "strokeK": 0.42,
+      "endY": 0.2,
+      "ctrlY": -0.42
+    },
+    "glint": {
+      "r": 4.4,
+      "dx": 2,
+      "dy": -2
+    },
+    "dots": {
+      "r": 2.6,
+      "dx": -8,
+      "step": 7.5,
+      "dy": -9,
+      "rise": -2,
+      "spin": {
+        "dx": -2,
+        "dy": -12,
+        "radius": 8
+      }
+    },
+    "z": {
+      "dx": -6,
+      "dy": -2,
+      "driftX": 8,
+      "driftY": -16,
+      "scale0": 0.7,
+      "scaleK": 0.5,
+      "glyph": [
+        [
+          0.4,
+          -7.6
+        ],
+        [
+          6.8,
+          -7.6
+        ],
+        [
+          0.4,
+          0
+        ],
+        [
+          6.8,
+          0
+        ]
+      ],
+      "stroke": 1.9
+    }
+  },
+  "pose": {
+    "lean": 0.14,
+    "shakeLean": 0.7,
+    "minBodySy": 0.05,
+    "minEyeSy": 0.02,
+    "happySquint": 0.85,
+    "happyFade": 2.2,
+    "arcFrom": 0.4,
+    "arcSpan": 0.6
+  },
+  "hop": {
+    "gravity": 2600,
+    "apex": 22,
+    "windupMs": 90,
+    "squat": {
+      "sy": 0.86,
+      "sx": 1.09
+    },
+    "launchImpulse": {
+      "sy": 4,
+      "sx": -3
+    },
+    "stretch": {
+      "sy": 0.1,
+      "sx": -0.07
+    },
+    "landingImpulse": {
+      "sy": -5.5,
+      "sx": 4
+    }
+  },
+  "blink": {
+    "closeMs": 70,
+    "holdMs": 25,
+    "openMs": 105,
+    "closed": 0.06,
+    "intervalMs": 2200,
+    "jitterMs": 4000,
+    "doubleChance": 0.2,
+    "doubleDelayMs": 260
+  },
+  "shake": {
+    "freq": 0.0817,
+    "decay": 1.4
+  },
+  "tremble": {
+    "ax": 0.9,
+    "fx": 0.11,
+    "ay": 0.5,
+    "fy": 0.077
+  },
+  "breathing": {
+    "periodMs": 3400,
+    "sy": 0.018,
+    "sx": -0.01
+  },
+  "loops": {
+    "loading": {
+      "periodMs": 1500,
+      "ax": 0.9,
+      "ay": 0.8,
+      "reducedExpr": "focused"
+    },
+    "thinking": {
+      "x": 0.75,
+      "y": -0.9,
+      "ax": 0.25,
+      "divMs": 700,
+      "expr": "thinking"
+    }
+  },
+  "dots": {
+    "periodMs": 1300,
+    "stagger": 0.2,
+    "floor": 0.3,
+    "pulse": 0.7,
+    "spin": {
+      "periodMs": 900,
+      "lagDeg": 60,
+      "tail": [1, 0.6, 0.3]
+    }
+  },
+  "zs": {
+    "periodMs": 2400,
+    "stagger": 0.5,
+    "peak": 0.85,
+    "reducedOpacity": 0.8
+  },
+  "twinkle": {
+    "gs": 0.2,
+    "gsVelocity": 14,
+    "holdMs": 1500
+  },
+  "gaze": {
+    "exprFollowMix": 0.25,
+    "follow": {
+      "minPx": 180,
+      "sizeK": 1.6
+    }
+  },
+  "pointer": {
+    "minDtMs": 4,
+    "ema": 0.5
+  },
+  "scare": {
+    "cooldownMs": 2200,
+    "minSpeed": 2.2,
+    "minToward": 0.8,
+    "near": {
+      "minPx": 80,
+      "sizeK": 0.95
+    },
+    "from": {
+      "sizeK": 0.55
+    },
+    "closingPx": 6,
+    "duck": 24,
+    "duckPeek": 62
+  },
+  "interaction": {
+    "hoverExpr": "curious",
+    "hoverHappyMs": 1100,
+    "hoverHappyExpr": "happy",
+    "pressMs": 420,
+    "pressSquat": {
+      "sy": 0.94,
+      "sx": 1.03
+    },
+    "clickWindowMs": 1100,
+    "annoyAt": 4,
+    "annoyMs": 1700,
+    "annoyShake": {
+      "amp": 4,
+      "perClick": 1.2,
+      "maxExtra": 4,
+      "ms": 460
+    },
+    "clickHop": {
+      "first": 1,
+      "repeat": 0.8
+    },
+    "releaseImpulse": {
+      "sy": 7,
+      "sx": -4
+    },
+    "releaseHopMs": 50,
+    "releaseHop": 0.45,
+    "wakeExpr": "surprised",
+    "wakeMs": 600,
+    "wakeHopMs": 60,
+    "wakeHop": 0.3
+  },
+  "idle": {
+    "idleMs": 20000
+  },
+  "favicon": {
+    "grid": 32,
+    "minEye": 4
+  }
+}

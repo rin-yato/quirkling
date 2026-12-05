@@ -1,0 +1,11 @@
+{
+  "id": "look-hand-drawn-error",
+  "title": "Look 'hand-drawn' (wobble 0.7): error",
+  "level": "L2",
+  "features": ["acts","wobble"],
+  "config": {"body":{"wobble":0.7,"roundness":0.62}},
+  "options": {"seed":1},
+  "ticks": 280,
+  "events": [{"tick":0,"type":"react","name":"error"}],
+  "strip": [0,40,80,120,160,200,240,280]
+}

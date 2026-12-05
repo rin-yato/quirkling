@@ -1,0 +1,9 @@
+{
+  "id": "blink-001",
+  "kind": "blink",
+  "level": "L2",
+  "features": ["blink"],
+  "source": "spec/src/06-dynamics.md",
+  "input": {"ms":[0,35,70,94,95,150,200]},
+  "expected": {"factor":[1,0.765,0.06,0.06,0.06,0.786848,1]}
+}

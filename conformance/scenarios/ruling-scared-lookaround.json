@@ -1,0 +1,10 @@
+{
+  "id": "ruling-scared-lookaround",
+  "title": "Ruling: lookAround right after scared resets the duck",
+  "level": "L2",
+  "features": ["acts","rulings"],
+  "options": {"seed":1},
+  "ticks": 300,
+  "events": [{"tick":0,"type":"react","name":"scared"},{"tick":30,"type":"react","name":"lookAround"}],
+  "strip": [0,43,86,129,171,214,257,300]
+}

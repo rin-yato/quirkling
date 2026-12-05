@@ -1,0 +1,10 @@
+{
+  "id": "act-scared",
+  "title": "Act: scared",
+  "level": "L2",
+  "features": ["acts","act:scared"],
+  "options": {"seed":1},
+  "ticks": 300,
+  "events": [{"tick":0,"type":"react","name":"scared"}],
+  "strip": [5,31,57,84,110,137]
+}

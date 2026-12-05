@@ -1,0 +1,10 @@
+{
+  "id": "peek-scared",
+  "title": "Peek option: scared ducks to 62",
+  "level": "L2",
+  "features": ["acts","peek"],
+  "options": {"seed":1,"peek":true,"expr":"worried"},
+  "ticks": 300,
+  "events": [{"tick":0,"type":"react","name":"scared"}],
+  "strip": [0,43,86,129,171,214,257,300]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "act-angry",
+  "title": "Act: angry",
+  "level": "L2",
+  "features": ["acts","act:angry"],
+  "options": {"seed":1},
+  "ticks": 240,
+  "events": [{"tick":0,"type":"react","name":"angry"}],
+  "strip": [5,15,26,37,48,59]
+}

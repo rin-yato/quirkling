@@ -1,0 +1,10 @@
+{
+  "name": "quirkling-conformance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "quirkling-conformance": "cli/index.ts"
+  }
+}

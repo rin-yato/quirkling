@@ -1,0 +1,21 @@
+{
+  "id": "reduced",
+  "title": "Reduced motion: click, success, error, loading, hide, sleepy",
+  "level": "L4",
+  "features": ["reduced"],
+  "options": {"seed":1,"hostSize":200,"reducedMotion":true},
+  "ticks": 600,
+  "events": [
+    {"tick":0,"type":"pointer","x":0,"y":20},
+    {"tick":0,"type":"enter"},
+    {"tick":6,"type":"down"},
+    {"tick":10,"type":"up"},
+    {"tick":60,"type":"react","name":"success"},
+    {"tick":150,"type":"react","name":"error"},
+    {"tick":240,"type":"react","name":"loading"},
+    {"tick":330,"type":"react","name":"loading"},
+    {"tick":340,"type":"react","name":"hide"},
+    {"tick":500,"type":"react","name":"sleepy"}
+  ],
+  "strip": [8,70,160,250,345,420,510,600]
+}

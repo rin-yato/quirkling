@@ -1,0 +1,9 @@
+{
+  "id": "ticks-001",
+  "kind": "ticks",
+  "level": "L1",
+  "features": ["clock"],
+  "source": "spec/src/02-units.md",
+  "input": {"ms":[0,8,9,90,420,1100,2200,4000]},
+  "expected": {"ticks":[0,1,2,11,51,132,264,480]}
+}

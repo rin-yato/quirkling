@@ -1,0 +1,10 @@
+{
+  "id": "act-lookDown",
+  "title": "Act: lookDown",
+  "level": "L2",
+  "features": ["acts","act:lookDown"],
+  "options": {"seed":1},
+  "ticks": 260,
+  "events": [{"tick":0,"type":"react","name":"lookDown"}],
+  "strip": [5,35,65,95]
+}
