@@ -4,6 +4,7 @@
  */
 import { create, step, pose, renderSVG, H, type State, type QuirklingEvent } from "../../../core/src"
 import type { MascotSpec } from "../lib/mascot"
+import { observe, play } from "./sound"
 
 export interface MoodDetail { mood: string; loop: string | null; sleeping: boolean }
 
@@ -32,13 +33,14 @@ export class Mascot {
     const el = this.el, q = (e: QuirklingEvent) => this.send(e)
     el.addEventListener("pointerenter", () => q({ type: "enter" }))
     el.addEventListener("pointerleave", () => q({ type: "leave" }))
-    el.addEventListener("pointerdown", (e) => q({ type: "down", button: e.button }))
+    el.addEventListener("pointerdown", (e) => { if (e.button === 0) play("press"); q({ type: "down", button: e.button }) })
     el.addEventListener("pointerup", () => q({ type: "up" }))
     el.addEventListener("pointercancel", () => q({ type: "cancel" }))
     el.addEventListener("contextmenu", (e) => e.preventDefault())
     el.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault()
+        if (!e.repeat) play("press")
         q({ type: "key", key: e.key, phase: "down", repeat: e.repeat })
       }
     })
@@ -52,6 +54,7 @@ export class Mascot {
     const p = pose(this.s)
     const html = renderSVG(this.s.cfg, p, { id: this.el.id + "-clip" })
     if (html !== this.last) { this.el.innerHTML = html; this.last = html }
+    observe(this)
     const label = p.mood + (this.s.loop ? " · " + this.s.loop : "") + (this.s.sleeping ? " · zzz" : "")
     if (label !== this.label) {
       this.label = label
