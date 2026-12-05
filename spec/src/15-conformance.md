@@ -16,7 +16,7 @@ Numbers in golden files are rounded to 6 decimals. Strings and booleans compare 
 
 ### 15.2 Trace format {#trace-format}
 
-A trace is JSONL (schema `spec/schema/trace.v1.json`). Line 1 is a header:
+A trace is JSONL (schema `schema/trace.v1.json`, §1.1). Line 1 is a header:
 
 ```json
 {"type":"header","spec":"0.1","scenario":"act-hop","hz":120,"sample":4,"ticks":120,"channels":[…25 names…],"pose":[…44 names…]}
@@ -32,7 +32,7 @@ Every following line is a **sample**: the state after `t` steps, for `t = 0` and
 
 ### 15.3 Scenarios {#scenarios}
 
-A scenario (schema `spec/schema/scenario.v1.json`) is `{id, level, features, config, options, ticks, sample, events}`, with defaults `config = {}`, `options = {}`, `sample = 4`. Events carry the tick of the step that applies them; events with the same tick apply in list order; events with `tick ≥ ticks` are never applied. To run one: `create(config, options)`, emit the `t = 0` sample, then repeat `step(state, events stamped with state.tick)` until `tick = ticks`, emitting samples.
+A scenario (schema `schema/scenario.v1.json`) is `{id, level, features, config, options, ticks, sample, events}`, with defaults `config = {}`, `options = {}`, `sample = 4`. Events carry the tick of the step that applies them; events with the same tick apply in list order; events with `tick ≥ ticks` are never applied. To run one: `create(config, options)`, emit the `t = 0` sample, then repeat `step(state, events stamped with state.tick)` until `tick = ticks`, emitting samples.
 
 <!-- table:scenarios -->
 

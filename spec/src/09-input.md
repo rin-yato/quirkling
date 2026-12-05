@@ -2,7 +2,7 @@
 
 ### 9.1 Events {#events}
 
-Events are applied in phase 1 of the step whose start tick they carry. Schema: `spec/schema/scenario.v1.json`.
+Events are applied in phase 1 of the step whose start tick they carry. Schema: `schema/scenario.v1.json`, served next to this document (§1.1).
 
 | event | fields | needs `interactive` |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 ### 3.1 Config {#config-file}
 
-A config is a **sparse** JSON object (file name `quirkling.json`). Every key is optional; a missing key takes its default. Schema: `spec/schema/config.v1.json`.
+A config is a **sparse** JSON object (file name `quirkling.json`). Every key is optional; a missing key takes its default. Schema: `schema/config.v1.json`, served next to this document (§1.1).
 
 <!-- table:config -->
 

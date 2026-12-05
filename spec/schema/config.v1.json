@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://quirkling.dev/schema/config.v1.json",
+  "$id": "https://quirkling.rinyato.com/schema/config.v1.json",
   "title": "Quirkling config (sparse), spec 0.1",
   "description": "Every key is optional; absent keys take the spec defaults (spec/data/config.json). resolve() clamps out-of-range numbers instead of rejecting them, so the ranges here are informative.",
   "type": "object",

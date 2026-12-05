@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://quirkling.dev/schema/vector.v1.json",
+  "$id": "https://quirkling.rinyato.com/schema/vector.v1.json",
   "title": "Conformance vector",
   "type": "object",
   "additionalProperties": false,

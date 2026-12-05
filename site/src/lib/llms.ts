@@ -14,6 +14,7 @@ The engine is pure and deterministic: damped springs stepped at a fixed 120 Hz, 
 
 - [Spec](${origin}/spec.md): the whole spec in one Markdown file. Normative; follow it exactly.
 - Data files: ${DATA_FILES.map((n) => `[${n}.json](${origin}/data/${n}.json)`).join(", ")}. The normative constants, expressions, acts and config ranges as JSON; every value in them is also in the spec.
+- JSON Schemas: ${SCHEMA_FILES.map((n) => `[${n}.json](${origin}/schema/${n}.json)`).join(", ")}. Configs, conformance scenarios, traces and vector files.
 - [Agent prompt](${origin}/prompt.txt): paste into a coding agent to add Quirkling to a project.
 - [Conformance suite](${origin}/conformance.mjs): the checker with every golden embedded, one file. Run \`node conformance.mjs --runner "<command>"\`.
 - [Full text](${origin}/llms-full.txt): this file followed by the spec.
@@ -38,5 +39,9 @@ The engine is pure and deterministic: damped springs stepped at a fixed 120 Hz, 
 /** The normative data files, served at /data/<name>.json next to /spec.md. */
 export const DATA_FILES = ["constants", "expressions", "acts", "config"] as const
 export const dataText = (name: string) => readFileSync(resolve(process.cwd(), `../spec/data/${name}.json`), "utf8")
+
+/** The JSON Schemas, served at /schema/<name>.json; their `$id`s point there. */
+export const SCHEMA_FILES = ["config.v1", "scenario.v1", "trace.v1", "vector.v1"] as const
+export const schemaText = (name: string) => readFileSync(resolve(process.cwd(), `../spec/schema/${name}.json`), "utf8")
 
 export const specText = () => readFileSync(resolve(process.cwd(), "../spec/SPEC.md"), "utf8")

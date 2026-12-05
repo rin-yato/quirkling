@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://quirkling.dev/schema/trace.v1.json",
+  "$id": "https://quirkling.rinyato.com/schema/trace.v1.json",
   "title": "One line of a JSONL trace",
   "description": "Line 1 is the header; every following line is a sample of the state after t steps. c lists channel positions in header.channels order; p lists pose values in header.pose order.",
   "oneOf": [
