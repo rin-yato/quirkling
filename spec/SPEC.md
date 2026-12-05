@@ -113,9 +113,9 @@ An implementation declares the levels it supports. Each level includes the ones 
 | L1 | Expressive | springs, expressions, layers and the timer queue (§2.3, §6.2, §7), with `setExpr` and `setConfig` events only; L1 scenarios turn blinking off, so no PRNG is needed |
 | L2 | Acts | every act (§8), hop, blink, shake, tremble, loops, sleep, the PRNG (§2.4) |
 | L3 | Interactive | pointer, hover, press, click counting, follow, scare, idle, keyboard (§9) |
-| L4 | Reduced motion and accessibility | §11 by traces; §12 by checklist |
+| L4 | Reduced motion and accessibility | §11 by traces; §12 by checklist, which the checker can't test |
 
-An implementation **conforms at level Ln** when it passes every vector and scenario tagged L0…Ln in the conformance suite (§15) and, for L4, meets the checklist in §12.
+An implementation **conforms at level Ln** when it passes every vector and scenario tagged L0…Ln in the conformance suite (§15) and, for L4, meets the checklist in §12. The checker (§15.5) verifies traces only, so when it reports L4 it prints `L4 (traces; §12 is a checklist)`: the §12 items remain the implementer's to confirm.
 
 ### 1.3 Versioning {#versioning}
 
@@ -136,7 +136,7 @@ The spec version is `major.minor` (this document: 0.1).
 | angle | degrees | positive = clockwise on screen (SVG convention) |
 | time (engine) | **tick** | 1 tick = 1/120 s |
 | time (data files) | ms | converted to ticks with `ticks()` (§2.2) |
-| pointer position | host px | relative to the centre of the host, y down (§9.1) |
+| pointer position | host px | relative to the centre of the 100 u box, y down (§9.1) |
 | pointer velocity | px/ms | |
 
 All arithmetic uses IEEE 754 binary64 (double precision). Implementations MUST NOT use single-precision floats for state.
@@ -263,13 +263,15 @@ These belong to one mascot instance, not to the shared config:
 
 JSON types here are null, boolean, number, string, array and object; integers and fractions are both number. Each adjustment is `{path, from, to, rule}`: `from` is the value before the rule and `to` the value after it. A path can appear twice (for example "integer", then "range"). Colours are matched case-insensitively and kept verbatim. If `config` itself is not an object, `resolve` adds the error `config must be an object` and resolves `{}`.
 
-1. **Version.** If `spec` is present (any value, including null) and is not a string matching `^\d+\.\d+$`, add the error `spec must be a 'major.minor' string`. Else, if its major differs from the engine's, add the error `spec <v> has a different major version than <engine>`, with `<v>` the config's string verbatim and `<engine>` the engine's version, for example `spec 1.0 has a different major version than 0.1`. Errors are reported; the result is still produced.
+1. **Version.** If `spec` is present (any value, including null) and is not a string matching `^\d+\.\d+$`, add the error `spec must be a 'major.minor' string`. Else, if its major (the digits before the dot) differs from the engine's, compared as text rather than as a number (so `00.1` has major `00`, which differs from `0`), add the error `spec <v> has a different major version than <engine>`, with `<v>` the config's string verbatim and `<engine>` the engine's version, for example `spec 1.0 has a different major version than 0.1`. Errors are reported; the result is still produced.
 2. **Start** from the defaults (§3.1).
 3. **Overlay** the config. For each top-level key except `$schema` and `spec`, in the order the keys appear in the config:
    - unknown key → warning `unknown key: <key>`, skip;
-   - the default is an object but the value isn't → adjustment `{path, from, to: default, rule: "type"}`, skip;
+   - the default is an object but the value isn't (null and arrays included) → adjustment `{path, from, to: default, rule: "type"}`, where `to` is the whole default object for that key, for example `{"glint": false}` for `extras`; skip, so none of its nested keys are checked;
    - otherwise, for each nested key in order: unknown → warning `unknown key: <key>.<sub>`; a different JSON type than the default, or a non-finite number → adjustment with rule `"type"`, keep the default; else take the value.
    - a top-level scalar with the wrong type → adjustment with rule `"type"`.
+
+   "Order" is the order of the keys in the config's JSON text, at both levels. One exception follows JavaScript, whose objects list integer-like keys (`"0"`, `"7"`, `"42"`: canonical integers below 2³² − 1) first, in ascending numeric order, and the other keys in text order; the reference engine walks keys that way. No key defined in §3.1 is integer-like, so the exception only changes the order of `unknown key` warnings, and no vector depends on it.
 4. **Integers.** `behavior.idleMs` that is not an integer is rounded (JavaScript `Math.round`: half up) with rule `"integer"`.
 5. **Ranges.** Each number in the ranges table is clamped into its range, with rule `"range"`.
 6. **Enums.** `eyes.shape` outside its values becomes the default, with rule `"enum"`.
@@ -842,6 +844,8 @@ An **act** is a named reaction, started by a `react` event (§9.8) or by the eng
    - if `t = 0`, run it now;
    - else schedule it in group `seq` after `t` ms.
 
+The `motion` check happens once, when the act starts. A skipped op never runs, even if `reduced` turns off later; a `motion` op already scheduled still runs if `reduced` turns on later, because `setReduced` doesn't cancel group `seq` (§9.8).
+
 All delays count from the act's start tick, not from earlier ops. Ops at the same time run in list order (FIFO by `seq`).
 
 ### 8.2 Act table {#act-table}
@@ -932,7 +936,7 @@ Events are applied in phase 1 of the step whose start tick they carry. Schema: `
 
 | event | fields | needs `interactive` |
 |---|---|---|
-| `pointer` | `x, y`: pointer position in host px, relative to the centre of the host | no (but only an interactive mascot gets scared, §9.5) |
+| `pointer` | `x, y`: pointer position in host px, relative to the centre of the 100 u box (see below) | no (but only an interactive mascot gets scared, §9.5) |
 | `enter`, `leave` | pointer entered or left the host | yes |
 | `down` | `button` (default 0) | yes |
 | `up`, `cancel` | | yes |
@@ -947,7 +951,7 @@ Events are applied in phase 1 of the step whose start tick they carry. Schema: `
 
 When `interactive` is false, `enter`, `leave`, `down`, `up` and `cancel` are ignored entirely, and a `key` event still counts as activity but never clicks, and a `pointer` event still drives follow but never scares (§9.5). Events with an unknown `type` are ignored.
 
-The **host** owns the platform: it turns pointer, keyboard and media-query input into these events (appendix A.1). Pointer events are global: a host SHOULD send `pointer` for pointer moves anywhere in its window, not only over the mascot, because follow and scare work at a distance. A host SHOULD send `activity` for key presses, wheel and pointer-down anywhere.
+The **host** owns the platform: it turns pointer, keyboard and media-query input into these events (appendix A.1). Pointer events are global: a host SHOULD send `pointer` for pointer moves anywhere in its window, not only over the mascot, because follow and scare work at a distance. The origin of `x, y` is the centre of the 100 u box, the box whose rendered width is `hostSize`. If the host reserves the §10.4 margins as padding or otherwise makes its element larger than the box, it still measures from the box's centre, not the element's. A host SHOULD send `activity` for key presses, wheel and pointer-down anywhere.
 
 ### 9.2 Activity {#activity}
 
@@ -1221,6 +1225,8 @@ This chapter is a checklist; it is not tested by traces. An implementation claim
 7. No information is conveyed by the mascot alone; its moods decorate states the app already shows.
 8. Pointer interactions have keyboard equivalents for the click. The long press has none in v0.1 (it is decorative).
 
+**One click per press (web).** The engine decides clicks (§9.6), so a host takes them only from the engine and never also from the platform's `click` event. Forward `pointerdown`/`pointerup` as `down`/`up`, and Enter and Space as `key` events (Enter on keydown, Space on keydown and keyup), calling `preventDefault()` on those key events. That also stops the page scrolling on Space and, if the host element is a native `<button>`, stops it synthesising a `click` from the key. Then ignore `click` entirely. The reference site does this on an element with `role="button"` and `tabindex="0"`.
+
 
 ## 13. Theming {#theming}
 
@@ -1416,7 +1422,7 @@ node conformance.mjs --runner "<command>" [--level L3] [--only id,id] [--tol 1e-
 
 From a checkout of the repository, run `bun conformance/cli/index.ts` with the same flags.
 
-The CLI feeds every scenario and vector up to the chosen level to the runner, compares the output with the goldens, prints `PASS`/`FAIL` with the first difference (tick, field, expected, got), and writes a JSON report. It exits non-zero on any failure.
+The CLI feeds every scenario and vector up to the chosen level to the runner, compares the output with the goldens, prints `PASS`/`FAIL` with the first difference (tick, field, expected, got), and writes a JSON report, `conformance-report.json` in the current directory unless `--report <file>` names another path. It exits non-zero on any failure. Its "highest level passed" covers the suite only; at L4 it prints `L4 (traces; §12 is a checklist)`, because the §12 checklist (§1.2) can't be tested.
 
 ### 15.6 Golden strips (informative) {#strips}
 
@@ -1498,7 +1504,7 @@ draw(pose(state))
 - **One ticker** for all mascots on a page; pause it when every mascot is off-screen or settled.
 - **Settled.** When every channel is at rest and there is no hop, shake, tremble, loop, sleep or blink, stepping changes nothing but the clock until the next timer or the idle deadline. A host MAY stop its frame loop and fast-forward `tick` to that point (the reference core exposes `isSettled` and `nextDue`), or simply keep stepping. Fast-forwarding must still fire timers at their due ticks, in order.
 - **Off-screen.** A host MAY stop stepping while the mascot is hidden. The state then freezes as a whole, timers included.
-- **Input mapping.** Global pointer moves → `pointer` (relative to the host centre). Pointer enter/leave/down/up/cancel on the host → the matching events. Key events on the focused host → `key`. Key presses, wheel and pointer-down anywhere → `activity`. The platform's reduced-motion setting → `setReduced`. Size changes → `setHostSize`.
+- **Input mapping.** Global pointer moves → `pointer` (relative to the centre of the 100 u box, §9.1). Pointer enter/leave/down/up/cancel on the host → the matching events. Key events on the focused host → `key`. Key presses, wheel and pointer-down anywhere → `activity`. The platform's reduced-motion setting → `setReduced`. Size changes → `setHostSize`.
 - **Coalesce pointer moves.** Deliver at most one `pointer` event per step: keep only the latest move since the last step and drop the earlier ones. Browsers can fire several moves per frame; applied on the same tick, each is measured against the 4 ms minimum `dt` (§9.4), so the pointer looks faster than it is and scares (§9.5) become too easy.
 - **Seeds.** Give each mascot on a page its own seed unless the user sets one (for example its mount order, starting at 1). With the default seed 1 everywhere, mascots created together blink in lockstep.
 

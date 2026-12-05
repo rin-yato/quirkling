@@ -30,13 +30,15 @@ These belong to one mascot instance, not to the shared config:
 
 JSON types here are null, boolean, number, string, array and object; integers and fractions are both number. Each adjustment is `{path, from, to, rule}`: `from` is the value before the rule and `to` the value after it. A path can appear twice (for example "integer", then "range"). Colours are matched case-insensitively and kept verbatim. If `config` itself is not an object, `resolve` adds the error `config must be an object` and resolves `{}`.
 
-1. **Version.** If `spec` is present (any value, including null) and is not a string matching `^\d+\.\d+$`, add the error `spec must be a 'major.minor' string`. Else, if its major differs from the engine's, add the error `spec <v> has a different major version than <engine>`, with `<v>` the config's string verbatim and `<engine>` the engine's version, for example `spec 1.0 has a different major version than 0.1`. Errors are reported; the result is still produced.
+1. **Version.** If `spec` is present (any value, including null) and is not a string matching `^\d+\.\d+$`, add the error `spec must be a 'major.minor' string`. Else, if its major (the digits before the dot) differs from the engine's, compared as text rather than as a number (so `00.1` has major `00`, which differs from `0`), add the error `spec <v> has a different major version than <engine>`, with `<v>` the config's string verbatim and `<engine>` the engine's version, for example `spec 1.0 has a different major version than 0.1`. Errors are reported; the result is still produced.
 2. **Start** from the defaults (§3.1).
 3. **Overlay** the config. For each top-level key except `$schema` and `spec`, in the order the keys appear in the config:
    - unknown key → warning `unknown key: <key>`, skip;
-   - the default is an object but the value isn't → adjustment `{path, from, to: default, rule: "type"}`, skip;
+   - the default is an object but the value isn't (null and arrays included) → adjustment `{path, from, to: default, rule: "type"}`, where `to` is the whole default object for that key, for example `{"glint": false}` for `extras`; skip, so none of its nested keys are checked;
    - otherwise, for each nested key in order: unknown → warning `unknown key: <key>.<sub>`; a different JSON type than the default, or a non-finite number → adjustment with rule `"type"`, keep the default; else take the value.
    - a top-level scalar with the wrong type → adjustment with rule `"type"`.
+
+   "Order" is the order of the keys in the config's JSON text, at both levels. One exception follows JavaScript, whose objects list integer-like keys (`"0"`, `"7"`, `"42"`: canonical integers below 2³² − 1) first, in ascending numeric order, and the other keys in text order; the reference engine walks keys that way. No key defined in §3.1 is integer-like, so the exception only changes the order of `unknown key` warnings, and no vector depends on it.
 4. **Integers.** `behavior.idleMs` that is not an integer is rounded (JavaScript `Math.round`: half up) with rule `"integer"`.
 5. **Ranges.** Each number in the ranges table is clamped into its range, with rule `"range"`.
 6. **Enums.** `eyes.shape` outside its values becomes the default, with rule `"enum"`.

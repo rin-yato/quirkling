@@ -6,7 +6,7 @@ Events are applied in phase 1 of the step whose start tick they carry. Schema: `
 
 | event | fields | needs `interactive` |
 |---|---|---|
-| `pointer` | `x, y`: pointer position in host px, relative to the centre of the host | no (but only an interactive mascot gets scared, §9.5) |
+| `pointer` | `x, y`: pointer position in host px, relative to the centre of the 100 u box (see below) | no (but only an interactive mascot gets scared, §9.5) |
 | `enter`, `leave` | pointer entered or left the host | yes |
 | `down` | `button` (default 0) | yes |
 | `up`, `cancel` | | yes |
@@ -21,7 +21,7 @@ Events are applied in phase 1 of the step whose start tick they carry. Schema: `
 
 When `interactive` is false, `enter`, `leave`, `down`, `up` and `cancel` are ignored entirely, and a `key` event still counts as activity but never clicks, and a `pointer` event still drives follow but never scares (§9.5). Events with an unknown `type` are ignored.
 
-The **host** owns the platform: it turns pointer, keyboard and media-query input into these events (appendix A.1). Pointer events are global: a host SHOULD send `pointer` for pointer moves anywhere in its window, not only over the mascot, because follow and scare work at a distance. A host SHOULD send `activity` for key presses, wheel and pointer-down anywhere.
+The **host** owns the platform: it turns pointer, keyboard and media-query input into these events (appendix A.1). Pointer events are global: a host SHOULD send `pointer` for pointer moves anywhere in its window, not only over the mascot, because follow and scare work at a distance. The origin of `x, y` is the centre of the 100 u box, the box whose rendered width is `hostSize`. If the host reserves the §10.4 margins as padding or otherwise makes its element larger than the box, it still measures from the box's centre, not the element's. A host SHOULD send `activity` for key presses, wheel and pointer-down anywhere.
 
 ### 9.2 Activity {#activity}
 

@@ -10,3 +10,5 @@ This chapter is a checklist; it is not tested by traces. An implementation claim
 6. Reduced motion is respected (§11), following the platform setting unless the user overrides it.
 7. No information is conveyed by the mascot alone; its moods decorate states the app already shows.
 8. Pointer interactions have keyboard equivalents for the click. The long press has none in v0.1 (it is decorative).
+
+**One click per press (web).** The engine decides clicks (§9.6), so a host takes them only from the engine and never also from the platform's `click` event. Forward `pointerdown`/`pointerup` as `down`/`up`, and Enter and Space as `key` events (Enter on keydown, Space on keydown and keyup), calling `preventDefault()` on those key events. That also stops the page scrolling on Space and, if the host element is a native `<button>`, stops it synthesising a `click` from the key. Then ignore `click` entirely. The reference site does this on an element with `role="button"` and `tabindex="0"`.

@@ -12,6 +12,8 @@ An **act** is a named reaction, started by a `react` event (§9.8) or by the eng
    - if `t = 0`, run it now;
    - else schedule it in group `seq` after `t` ms.
 
+The `motion` check happens once, when the act starts. A skipped op never runs, even if `reduced` turns off later; a `motion` op already scheduled still runs if `reduced` turns on later, because `setReduced` doesn't cancel group `seq` (§9.8).
+
 All delays count from the act's start tick, not from earlier ops. Ops at the same time run in list order (FIFO by `seq`).
 
 ### 8.2 Act table {#act-table}

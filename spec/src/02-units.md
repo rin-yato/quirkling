@@ -8,7 +8,7 @@
 | angle | degrees | positive = clockwise on screen (SVG convention) |
 | time (engine) | **tick** | 1 tick = 1/120 s |
 | time (data files) | ms | converted to ticks with `ticks()` (§2.2) |
-| pointer position | host px | relative to the centre of the host, y down (§9.1) |
+| pointer position | host px | relative to the centre of the 100 u box, y down (§9.1) |
 | pointer velocity | px/ms | |
 
 All arithmetic uses IEEE 754 binary64 (double precision). Implementations MUST NOT use single-precision floats for state.
