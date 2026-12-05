@@ -62,7 +62,7 @@ export async function main(argv: string[], items: Item[]): Promise<number> {
   const passed = results.filter((r) => r.ok).length
   let highest = "none"
   for (const l of ["L0", "L1", "L2", "L3", "L4"]) { const b = byLevel[l]; if (!b) continue; if (b.pass !== b.total) break; highest = l }
-  console.log(`\n${passed}/${results.length} passed · ` + Object.entries(byLevel).sort().map(([l, b]) => `${l} ${b.pass}/${b.total}`).join(" · ") + ` · highest level passed: ${highest}${levelNote(byLevel)}`)
+  console.log(`\n${passed}/${results.length} passed · ` + Object.entries(byLevel).sort().map(([l, b]) => `${l} ${b.pass}/${b.total}`).join(" · ") + ` · highest level passed: ${highest === "L4" ? "L4 (traces; §12 is a checklist)" : highest}${levelNote(byLevel)}`)
   writeFileSync(reportPath, JSON.stringify({ spec: "0.1", runner, tolerance: tol, passed, total: results.length, levels: byLevel, highestLevel: highest, results }, null, 2) + "\n")
   return passed === results.length ? 0 : 1
 }

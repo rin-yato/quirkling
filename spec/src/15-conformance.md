@@ -69,7 +69,7 @@ node conformance.mjs --runner "<command>" [--level L3] [--only id,id] [--tol 1e-
 
 From a checkout of the repository, run `bun conformance/cli/index.ts` with the same flags.
 
-The CLI feeds every scenario and vector up to the chosen level to the runner, compares the output with the goldens, prints `PASS`/`FAIL` with the first difference (tick, field, expected, got), and writes a JSON report. It exits non-zero on any failure.
+The CLI feeds every scenario and vector up to the chosen level to the runner, compares the output with the goldens, prints `PASS`/`FAIL` with the first difference (tick, field, expected, got), and writes a JSON report, `conformance-report.json` in the current directory unless `--report <file>` names another path. It exits non-zero on any failure. Its "highest level passed" covers the suite only; at L4 it prints `L4 (traces; §12 is a checklist)`, because the §12 checklist (§1.2) can't be tested.
 
 ### 15.6 Golden strips (informative) {#strips}
 

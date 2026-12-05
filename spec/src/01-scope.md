@@ -27,9 +27,9 @@ An implementation declares the levels it supports. Each level includes the ones 
 | L1 | Expressive | springs, expressions, layers and the timer queue (§2.3, §6.2, §7), with `setExpr` and `setConfig` events only; L1 scenarios turn blinking off, so no PRNG is needed |
 | L2 | Acts | every act (§8), hop, blink, shake, tremble, loops, sleep, the PRNG (§2.4) |
 | L3 | Interactive | pointer, hover, press, click counting, follow, scare, idle, keyboard (§9) |
-| L4 | Reduced motion and accessibility | §11 by traces; §12 by checklist |
+| L4 | Reduced motion and accessibility | §11 by traces; §12 by checklist, which the checker can't test |
 
-An implementation **conforms at level Ln** when it passes every vector and scenario tagged L0…Ln in the conformance suite (§15) and, for L4, meets the checklist in §12.
+An implementation **conforms at level Ln** when it passes every vector and scenario tagged L0…Ln in the conformance suite (§15) and, for L4, meets the checklist in §12. The checker (§15.5) verifies traces only, so when it reports L4 it prints `L4 (traces; §12 is a checklist)`: the §12 items remain the implementer's to confirm.
 
 ### 1.3 Versioning {#versioning}
 
