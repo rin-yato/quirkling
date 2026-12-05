@@ -6,3 +6,5 @@ conformance-report.json
 conformance/.bundle-*/
 .astro/
 .wrangler/
+.env*
+.dev.vars
