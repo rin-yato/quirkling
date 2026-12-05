@@ -35,6 +35,7 @@ You need [Bun](https://bun.sh).
 bun install
 bun run site:dev     # the homepage on http://localhost:4321
 bun run check        # typecheck, tests, regenerate everything, run the checks
+bun run deploy       # check, build, then ship it to Cloudflare
 ```
 
 Porting it yourself? Read `spec/SPEC.md`, write a small runner (§15.4), then:
