@@ -25,6 +25,7 @@ A React template is coming. For now, on every stack (React included), implement 
 
 Placement: one logo per screen, plus at most one guest while a screen is waiting, empty, done or broken.
 Never inside content people read. Mood lives in the eyes; never recolour the body.
+Sizes per context, when the guest comes and goes, and what a mascot under 24 px may do: §A.6.
 
 My config (spec 0.1; unlisted fields use defaults):
 { "spec": "0.1" }

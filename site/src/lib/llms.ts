@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { GITHUB } from "./site"
 
-/** /llms.txt (llmstxt.org format). The placement rules live here, for agents, not on the homepage. */
+/** /llms.txt (llmstxt.org format). The placement rules come from spec §A.6, for agents, not the homepage. */
 export function llms(origin: string): string {
   return `# Quirkling
 
@@ -21,14 +21,7 @@ The engine is pure and deterministic: damped springs stepped at a fixed 120 Hz, 
 
 ## Placement rules
 
-- One logo, one guest: the header logo is the only mascot that is always there. A screen gets at most one more, only while it is waiting, empty, done or broken. When content arrives, the guest leaves.
-- Never in the reading: no mascot inside content people read. A shared page may end with a 16 px "made with" badge.
-- One-shot reactions: a reaction plays once and settles. Only loading loops repeat, and only after 400 ms.
-- Mood lives in the eyes: never recolour the body per state. Toasts keep their own colour coding.
-- It reacts to the user (copying, saving, finishing a task); it doesn't perform on its own.
-- Sizes: 16 (toast, footer), 20 (back button), 24 (header logo), 40 (panel states), 56 (page states), 72 (404 peek). Below 24 px it only blinks and changes expression.
-- Favicon: the square fills the tile; eyes on whole pixels (§14). No mouth, ears, floor or shadow.
-- Pause off-screen mascots and honour reduced motion (§11). Interactive mascots are buttons (§12).
+${placementRules()}
 
 ## Optional
 
@@ -45,3 +38,11 @@ export const SCHEMA_FILES = ["config.v1", "scenario.v1", "trace.v1", "vector.v1"
 export const schemaText = (name: string) => readFileSync(resolve(process.cwd(), `../spec/schema/${name}.json`), "utf8")
 
 export const specText = () => readFileSync(resolve(process.cwd(), "../spec/SPEC.md"), "utf8")
+
+/** The body of spec §A.6 (Placement): the one source for the placement rules in llms.txt. */
+export function placementRules(): string {
+  const spec = specText(), i = spec.indexOf("### A.6 Placement")
+  if (i < 0) throw new Error("spec §A.6 Placement not found")
+  const rest = spec.slice(spec.indexOf("\n", i) + 1), j = rest.search(/^#{2,3} /m)
+  return (j < 0 ? rest : rest.slice(0, j)).trim()
+}

@@ -43,3 +43,17 @@ For reference only (implementations MUST still integrate §6.2 exactly): a set w
 5. Implement the input events. Pass L3.
 6. Implement reduced motion and the §12 checklist. Pass L4.
 7. Write a renderer from §10.3 and compare it with the golden strips.
+
+### A.6 Placement {#placement}
+
+How the reference site and the agent prompt place mascots in an app. None of this changes the engine; it is host and design guidance.
+
+- **One logo, one guest.** The header logo is the only mascot that is always there. A screen gets at most one more, the guest, and only while it is waiting, empty, done or broken. When content arrives, the host removes the guest.
+- **Never in the reading.** No mascot inside content people read. A shared page may end with a 16 px "made with" badge.
+- **One-shot reactions.** A reaction plays once and settles. Only loading loops repeat, and a host starts one (`setLoop`, §9.1) only after the wait has lasted 400 ms, so quick loads show nothing.
+- **Mood lives in the eyes.** Never recolour the body per state. Toasts keep their own colour coding.
+- **It reacts to the user** (copying, saving, finishing a task); it doesn't perform on its own.
+- **Sizes**, as the rendered width of the 100 u box (`hostSize`): 16 px for toasts and footers, 20 for a back button, 24 for the header logo, 40 for states inside a panel, 56 for whole-page states, 72 for the 404 peek.
+- **Below 24 px it only blinks and changes expression.** Create such a mascot with `interactive: false` (§3.2) and the config `behavior: {follow: false, scare: false, sleepy: false}`, give it no loop, and change its mood only with `setExpr` or a `react` on an expression name (§8.2), not on an act. Acts hop, shake and move the gaze, which reads as noise at that size.
+- **Favicon.** The square fills the tile, with the eyes on whole pixels (§14). No mouth, ears, floor or shadow.
+- Pause off-screen mascots (§A.1), honour reduced motion (§11), and make interactive mascots buttons (§12).
