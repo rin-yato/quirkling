@@ -13,7 +13,7 @@ The engine is pure and deterministic: damped springs stepped at a fixed 120 Hz, 
 ## Docs
 
 - [Spec](${origin}/spec.md): the whole spec in one Markdown file. Normative; follow it exactly.
-- Data files: ${DATA_FILES.map((n) => `[${n}.json](${origin}/data/${n}.json)`).join(", ")}. The normative constants, expressions, acts and config ranges as JSON; the spec's tables are copies of them.
+- Data files: ${DATA_FILES.map((n) => `[${n}.json](${origin}/data/${n}.json)`).join(", ")}. The normative constants, expressions, acts and config ranges as JSON; every value in them is also in the spec.
 - [Agent prompt](${origin}/prompt.txt): paste into a coding agent to add Quirkling to a project.
 - [Conformance suite](${origin}/conformance.mjs): the checker with every golden embedded, one file. Run \`node conformance.mjs --runner "<command>"\`.
 - [Full text](${origin}/llms-full.txt): this file followed by the spec.
