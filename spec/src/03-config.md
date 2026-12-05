@@ -19,7 +19,7 @@ These belong to one mascot instance, not to the shared config:
 | `seed` | 1 | PRNG seed (§2.4) |
 | `expr` | `"neutral"` | base expression (§7.2); an unknown name means `"neutral"` |
 | `loop` | null | start in a loop: `"loading"` or `"thinking"` (§6.9) |
-| `interactive` | true | accept `enter`, `leave`, `down`, `up` and `cancel` events and key clicks (§9.1, §9.6) |
+| `interactive` | false | accept `enter`, `leave`, `down`, `up` and `cancel` events and key clicks (§9.1, §9.6). Off by default: a mascot is passive and decorative (§12) unless the host opts in |
 | `peek` | false | duck less when scared (the mascot peeks from an edge, §8.4) |
 | `reducedMotion` | false | §11 |
 | `hostSize` | 100 | the rendered width of the 100 u box, in host px (§9.1) |

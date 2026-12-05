@@ -114,7 +114,7 @@ describe("rulings", () => {
     expect(s.act).toEqual({})
   })
   test("R4: annoyed mid-hop lets the hop land", () => {
-    const s = create(noBlink, { hostSize: 200 })
+    const s = create(noBlink, { hostSize: 200, interactive: true })
     const at: Record<number, QuirklingEvent[]> = { 0: [{ type: "pointer", x: 0, y: 0 }] }
     ;[0, 1, 2].forEach((i) => { at[4 + i * 6] = [{ type: "down" }]; at[5 + i * 6] = [{ type: "up" }] })
     at[40] = [{ type: "down" }]; at[41] = [{ type: "up" }]
@@ -146,15 +146,15 @@ describe("rulings", () => {
     expect(s.timers.filter((t) => t.group === "seq").length).toBe(0)
   })
   test("R8: pointer up without a down on the host does not click", () => {
-    const s = create(noBlink)
+    const s = create(noBlink, { interactive: true })
     step(s, [{ type: "up" }])
     expect(s.act).toEqual({}); expect(s.timers.length).toBe(0)
   })
   test("R9: key repeat ignored, Space clicks on keyup", () => {
-    const s = create(noBlink)
+    const s = create(noBlink, { interactive: true })
     step(s, [{ type: "key", key: " ", phase: "down" }]); expect(s.timers.length).toBe(0)
     step(s, [{ type: "key", key: " ", phase: "up" }]); expect(s.act.sy).toBe(0.86)
-    const s2 = create(noBlink)
+    const s2 = create(noBlink, { interactive: true })
     step(s2, [{ type: "key", key: "Enter", phase: "down", repeat: true }]); expect(s2.timers.length).toBe(0)
   })
   test("R1: the double blink is skipped once asleep", () => {
@@ -173,10 +173,10 @@ describe("rulings", () => {
     throw new Error("no double blink found")
   })
   test("R19: a long press shows the squeezed body, and release leaves no squat", () => {
-    const s = create(noBlink, { hostSize: 200 })
+    const s = create(noBlink, { hostSize: 200, interactive: true })
     run(s, 140, { 0: [{ type: "enter" }], 12: [{ type: "down" }], 110: [{ type: "up" }] })
     expect(s.act).toEqual({})
-    const s2 = create(noBlink)
+    const s2 = create(noBlink, { interactive: true })
     run(s2, 80, { 0: [{ type: "down" }] })
     expect([s2.ch.sx.t, s2.ch.sy.t]).toEqual([1.32, 0.56])
   })
@@ -255,7 +255,7 @@ describe("reduced motion", () => {
 
 describe("determinism", () => {
   test("same seed and events give identical state", () => {
-    const go = () => run(create({}, { seed: 9, hostSize: 200 }), 2000, { 3: [{ type: "pointer", x: 50, y: -20 }], 40: [{ type: "react", name: "success" }], 400: [{ type: "enter" }] })
+    const go = () => run(create({}, { seed: 9, hostSize: 200, interactive: true }), 2000, { 3: [{ type: "pointer", x: 50, y: -20 }], 40: [{ type: "react", name: "success" }], 400: [{ type: "enter" }] })
     expect(JSON.stringify(go())).toBe(JSON.stringify(go()))
   })
 })

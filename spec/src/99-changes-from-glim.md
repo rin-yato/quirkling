@@ -43,6 +43,7 @@ This spec describes a cleaned-up version of the original study engine (glim.js, 
 | R19 | The pointer-down squat (`sy 0.94`) overrode the squeezed body during a long press and outlived the release | A long press clears the squat, so the body flattens to 0.56 as designed (§9.3). **(visible)** |
 | R20 | `setParams` accepted anything | `create` refuses configs with errors; `setConfig` ignores them (§3.3, §9.8) |
 | R21 | The loading loop showed no dots; only thinking pulsed its three dots in a row | Loading shows the dots too and spins them as a spinner: three dots on a circle, 900 ms a turn, leading dot brightest (tail 1, 0.6, 0.3). A `ds` channel morphs row ↔ spinner, and the pose carries each dot's position (§5.2, §6.3, §10.1). Under reduced motion they sit in the row at full opacity. **(visible)** |
+| R22 | `interactive` defaulted to true (so did the first 0.1 draft) | It defaults to false: a mascot is passive and decorative unless the host opts in (§3.2, §12) |
 
 ### 99.3 Kept on purpose {#changes-kept}
 

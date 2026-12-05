@@ -3,7 +3,7 @@
   "title": "Hover: curious, then happy after 1.1 s; leave",
   "level": "L3",
   "features": ["input","hover"],
-  "options": {"seed":1,"hostSize":200},
+  "options": {"seed":1,"interactive":true,"hostSize":200},
   "ticks": 240,
   "events": [
     {"tick":6,"type":"pointer","x":-30,"y":10},

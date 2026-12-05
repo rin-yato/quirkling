@@ -3,7 +3,7 @@
   "title": "Reduced motion: click, success, error, loading, hide, sleepy",
   "level": "L4",
   "features": ["reduced"],
-  "options": {"seed":1,"hostSize":200,"reducedMotion":true},
+  "options": {"seed":1,"interactive":true,"hostSize":200,"reducedMotion":true},
   "ticks": 600,
   "events": [
     {"tick":0,"type":"pointer","x":0,"y":20},

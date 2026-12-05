@@ -3,7 +3,7 @@
   "title": "Click: squat, hop with stretch, landing squash",
   "level": "L3",
   "features": ["input","click","hop"],
-  "options": {"seed":1,"hostSize":200},
+  "options": {"seed":1,"interactive":true,"hostSize":200},
   "ticks": 150,
   "events": [
     {"tick":0,"type":"pointer","x":0,"y":20},

@@ -3,7 +3,7 @@
   "title": "setConfig mid-run: eye shape, roundness, blink off and on, follow off, an invalid config",
   "level": "L2",
   "features": ["config","blink","rng"],
-  "options": {"seed":3,"hostSize":200},
+  "options": {"seed":3,"interactive":true,"hostSize":200},
   "ticks": 960,
   "events": [
     {"tick":0,"type":"pointer","x":150,"y":-60},

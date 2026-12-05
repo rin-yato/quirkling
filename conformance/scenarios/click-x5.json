@@ -3,7 +3,7 @@
   "title": "Rapid clicks (5 in 0.5 s): annoyed + growing shake",
   "level": "L3",
   "features": ["input","click","annoy","shake"],
-  "options": {"seed":1,"hostSize":200},
+  "options": {"seed":1,"interactive":true,"hostSize":200},
   "ticks": 300,
   "events": [
     {"tick":0,"type":"pointer","x":0,"y":20},

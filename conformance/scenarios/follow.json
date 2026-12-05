@@ -3,7 +3,7 @@
   "title": "Follow: pointer at 8 positions around the mascot",
   "level": "L3",
   "features": ["input","follow"],
-  "options": {"seed":1,"hostSize":200},
+  "options": {"seed":1,"interactive":true,"hostSize":200},
   "config": {"behavior":{"scare":false}},
   "ticks": 486,
   "events": [

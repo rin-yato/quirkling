@@ -3,7 +3,7 @@
   "title": "Ruling: annoyed on a click mid-hop settles down smoothly",
   "level": "L3",
   "features": ["input","annoy","rulings"],
-  "options": {"seed":1,"hostSize":200},
+  "options": {"seed":1,"interactive":true,"hostSize":200},
   "ticks": 240,
   "events": [
     {"tick":0,"type":"pointer","x":0,"y":20},

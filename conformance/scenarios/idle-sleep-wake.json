@@ -4,7 +4,7 @@
   "level": "L3",
   "features": ["idle","sleep","wake"],
   "config": {"behavior":{"sleepy":true,"idleMs":2000}},
-  "options": {"seed":1,"hostSize":200},
+  "options": {"seed":1,"interactive":true,"hostSize":200},
   "ticks": 720,
   "events": [{"tick":600,"type":"pointer","x":140,"y":-20}],
   "strip": [200,250,340,430,520,606,630,700]

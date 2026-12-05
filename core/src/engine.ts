@@ -13,7 +13,7 @@ export interface Options {
   /** PRNG seed (u32). Default 1. */ seed?: number
   /** Base expression. Default "neutral". */ expr?: string
   /** Start in a loop. */ loop?: LoopName | null
-  /** Accept enter/leave/down/up/cancel/key events. Default true. */ interactive?: boolean
+  /** Accept enter/leave/down/up/cancel events, key clicks and scares. Default false (passive, decorative). */ interactive?: boolean
   /** Duck shallower when scared (for a mascot peeking from an edge). */ peek?: boolean
   /** Reduced motion. Default false. */ reducedMotion?: boolean
   /** Host size in px (the rendered width of the 100-box). Default 100. */ hostSize?: number
@@ -82,7 +82,7 @@ export function create(config: QuirklingConfig = {}, o: Options = {}): State {
   for (const k of CHANNELS) ch[k] = { x: REST_OF[k], v: 0, t: REST_OF[k] }
   const s: State = {
     tick: 0, rng: seedRng(o.seed ?? C.rng.defaultSeed), sparse: JSON.parse(JSON.stringify(config)), cfg: resolved, G: geometry(resolved),
-    interactive: o.interactive ?? true, peek: o.peek ?? false, reduced: o.reducedMotion ?? false, hostSize: o.hostSize ?? 100,
+    interactive: o.interactive ?? false, peek: o.peek ?? false, reduced: o.reducedMotion ?? false, hostSize: o.hostSize ?? 100,
     ch, layers: { base: isExpr(o.expr) ? o.expr : "neutral" }, act: {}, gazeOverride: null,
     air: null, jy: 0, shake: null, tremble: null, blinkT0: -1, sleeping: false, sleepT0: 0, loop: null, loopT0: 0,
     hovering: false, pressed: false, squeezed: false, suppressClick: false, clicks: [], glintOn: false, scareCD: 0, lastAct: 0,

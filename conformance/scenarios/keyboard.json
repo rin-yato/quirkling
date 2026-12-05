@@ -3,7 +3,7 @@
   "title": "Keyboard: Enter on keydown, Space on keyup, repeats ignored",
   "level": "L3",
   "features": ["input","keyboard"],
-  "options": {"seed":1,"hostSize":200},
+  "options": {"seed":1,"interactive":true,"hostSize":200},
   "ticks": 300,
   "events": [
     {"tick":6,"type":"key","key":"Enter","phase":"down"},

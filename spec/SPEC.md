@@ -250,7 +250,7 @@ These belong to one mascot instance, not to the shared config:
 | `seed` | 1 | PRNG seed (§2.4) |
 | `expr` | `"neutral"` | base expression (§7.2); an unknown name means `"neutral"` |
 | `loop` | null | start in a loop: `"loading"` or `"thinking"` (§6.9) |
-| `interactive` | true | accept `enter`, `leave`, `down`, `up` and `cancel` events and key clicks (§9.1, §9.6) |
+| `interactive` | false | accept `enter`, `leave`, `down`, `up` and `cancel` events and key clicks (§9.1, §9.6). Off by default: a mascot is passive and decorative (§12) unless the host opts in |
 | `peek` | false | duck less when scared (the mascot peeks from an edge, §8.4) |
 | `reducedMotion` | false | §11 |
 | `hostSize` | 100 | the rendered width of the 100 u box, in host px (§9.1) |
@@ -1166,7 +1166,7 @@ Turning `reduced` on mid-motion clears the hop, shake, tremble and blink at once
 
 This chapter is a checklist; it is not tested by traces. An implementation claiming L4 MUST meet every item.
 
-1. A non-interactive mascot is **decorative**: hidden from assistive technology (`aria-hidden="true"`, or the platform equivalent).
+1. A non-interactive mascot (the default, §3.2) is **decorative**: hidden from assistive technology (`aria-hidden="true"`, or the platform equivalent).
 2. An interactive mascot is a **button**: focusable, with role button and an accessible name. The default name is `"<name>. Press to make it hop."` with `name` from the config; the host MUST allow overriding it.
 3. Enter activates on keydown and Space on keyup, and key repeat is ignored (§9.6). The host prevents the page from scrolling on Space.
 4. Focus is visible: the host shows a focus ring around the mascot.
@@ -1413,6 +1413,7 @@ This spec describes a cleaned-up version of the original study engine (glim.js, 
 | R19 | The pointer-down squat (`sy 0.94`) overrode the squeezed body during a long press and outlived the release | A long press clears the squat, so the body flattens to 0.56 as designed (§9.3). **(visible)** |
 | R20 | `setParams` accepted anything | `create` refuses configs with errors; `setConfig` ignores them (§3.3, §9.8) |
 | R21 | The loading loop showed no dots; only thinking pulsed its three dots in a row | Loading shows the dots too and spins them as a spinner: three dots on a circle, 900 ms a turn, leading dot brightest (tail 1, 0.6, 0.3). A `ds` channel morphs row ↔ spinner, and the pose carries each dot's position (§5.2, §6.3, §10.1). Under reduced motion they sit in the row at full opacity. **(visible)** |
+| R22 | `interactive` defaulted to true (so did the first 0.1 draft) | It defaults to false: a mascot is passive and decorative unless the host opts in (§3.2, §12) |
 
 ### 99.3 Kept on purpose {#changes-kept}
 
