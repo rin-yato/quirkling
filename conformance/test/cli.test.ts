@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { compareTrace, compareValue } from "../cli/compare"
+import { levelNote } from "../cli/run"
 
 const ROOT = new URL("../../", import.meta.url).pathname
 
@@ -33,4 +34,15 @@ describe("cli", () => {
     expect(out).toContain("FAIL  L2  scenario act-hop")
     expect(out).toContain("PASS  L1  vector   ticks-table")
   }, 30000)
+})
+
+describe("summary", () => {
+  const lv = (fails: Record<string, number>) => Object.fromEntries(["L0", "L1", "L2", "L3", "L4"].map((l) => [l, { pass: 10 - (fails[l] ?? 0), total: 10 }]))
+  test("explains a failing low level", () => {
+    expect(levelNote(lv({}))).toBe("")
+    expect(levelNote(lv({ L0: 2 }))).toBe(" (L0 failing: 2; L1–L4 all pass)")
+    expect(levelNote(lv({ L1: 1, L3: 4 }))).toBe(" (L1 failing: 1, L3 failing: 4; L2, L4 pass)")
+    expect(levelNote(lv({ L3: 1 }))).toBe(" (L3 failing: 1; L4 passes)")
+    expect(levelNote(lv({ L4: 1 }))).toBe(" (L4 failing: 1)")
+  })
 })

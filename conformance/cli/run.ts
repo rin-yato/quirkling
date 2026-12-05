@@ -62,7 +62,22 @@ export async function main(argv: string[], items: Item[]): Promise<number> {
   const passed = results.filter((r) => r.ok).length
   let highest = "none"
   for (const l of ["L0", "L1", "L2", "L3", "L4"]) { const b = byLevel[l]; if (!b) continue; if (b.pass !== b.total) break; highest = l }
-  console.log(`\n${passed}/${results.length} passed · ` + Object.entries(byLevel).sort().map(([l, b]) => `${l} ${b.pass}/${b.total}`).join(" · ") + ` · highest level passed: ${highest}`)
+  console.log(`\n${passed}/${results.length} passed · ` + Object.entries(byLevel).sort().map(([l, b]) => `${l} ${b.pass}/${b.total}`).join(" · ") + ` · highest level passed: ${highest}${levelNote(byLevel)}`)
   writeFileSync(reportPath, JSON.stringify({ spec: "0.1", runner, tolerance: tol, passed, total: results.length, levels: byLevel, highestLevel: highest, results }, null, 2) + "\n")
   return passed === results.length ? 0 : 1
+}
+
+/**
+ * Explains "highest level passed" when a level fails: which levels fail, and which levels above the first
+ * failure pass anyway, e.g. " (L0 failing: 2; L1–L4 all pass)". Empty when everything passes.
+ */
+export function levelNote(byLevel: Record<string, { pass: number; total: number }>): string {
+  const levels = Object.keys(byLevel).sort()
+  const failing = levels.filter((l) => byLevel[l].pass !== byLevel[l].total)
+  if (!failing.length) return ""
+  const above = levels.filter((l) => l > failing[0] && !failing.includes(l))
+  const n = (l: string) => Number(l.slice(1))
+  const contiguous = above.every((l, i) => i === 0 || n(l) === n(above[i - 1]) + 1)
+  const pass = !above.length ? "" : above.length === 1 ? `; ${above[0]} passes` : contiguous ? `; ${above[0]}–${above.at(-1)} all pass` : `; ${above.join(", ")} pass`
+  return ` (${failing.map((l) => `${l} failing: ${byLevel[l].total - byLevel[l].pass}`).join(", ")}${pass})`
 }
