@@ -783,6 +783,7 @@ Each expression gives per-eye targets (left `L`, right `R`), body targets and a 
 | `focused` | sy 0.42, dy 1.4 | sy 0.42, dy 1.4 |  | 0, 0.3 |
 | `surprised` | sc 1.4 | sc 1.4 | sy 1.04, sx 0.975 |  |
 | `wink` | sc 1.06 | hap 1 | r -3 |  |
+| `skeptical` | sy 0.4, sx 1.14, r 14, dy 1.8 | sc 1.2, sy 1.1, r -6, dy -4 | r -3 | -0.8, 0.1 |
 | `angry` | sy 0.42, sx 1.12, r 22, dy 1.6 | sy 0.42, sx 1.12, r 22, dy 1.6 | sx 1.05, sy 0.96 |  |
 | `worried` | sy 0.5, sx 1.12, r -24, dy 1.8 | sy 0.5, sx 1.12, r -24, dy 1.8 | sy 0.97, sx 1.015 | 0, 0.5 |
 | `scared` | sc 1.45, sy 1.12 | sc 1.45, sy 1.12 | sx 0.86, sy 0.82 |  |
@@ -853,6 +854,7 @@ All delays count from the act's start tick, not from earlier ops. Ops at the sam
 | `focused` | 0 ms `show` {"expr":"focused","ms":1800} |  |
 | `surprised` | 0 ms `show` {"expr":"surprised","ms":1400}<br>0 ms `hop` {"power":0.35} |  |
 | `wink` | 0 ms `show` {"expr":"wink","ms":900} |  |
+| `skeptical` | 0 ms `cancelSeq`<br>0 ms `show` {"expr":"skeptical","ms":2400}<br>0 ms `gaze` {"x":-1,"y":0.1}<br>1500 ms `blink` {"double":false}<br>2400 ms `gaze` {"clear":true} |  |
 | `lookUp` | 0 ms `show` {"expr":"lookUp","ms":1800} |  |
 | `lookDown` | 0 ms `show` {"expr":"lookDown","ms":1800} |  |
 | `lookAround` | 0 ms `cancelSeq`<br>0 ms `gaze` {"x":-1,"y":0}<br>520 ms `gaze` {"x":1,"y":-0.2}<br>1100 ms `gaze` {"x":0.3,"y":-1}<br>1600 ms `gaze` {"clear":true}<br>1600 ms `blink` {"double":false} |  |
@@ -899,6 +901,7 @@ All delays count from the act's start tick, not from earlier ops. Ops at the sam
 
 - **hide** sinks the body out of view (`y = 98` puts it below the clip at 100), peeks back at `y = 44` looking curious, looks left and right, then hops back up. The reduced-motion version only shows `worried`.
 - **scared** shrinks the body (from the expression), ducks it (`duck`) and trembles. With `peek` the duck is shallower, for a mascot that peeks from an edge. It also starts the scare cooldown (§9.5), so a pointer rush right after a scripted scare doesn't scare it again.
+- **skeptical** shows the skeptical face (one eye narrowed, the other raised: a raised eyebrow, for a face with no brows) and side-eyes hard left, gives one deadpan blink at 1500 ms, then lets the gaze go at 2400 ms as the face clears. Under reduced motion it plays the same ops; only the blink is skipped (§6.6).
 - **loading** and **thinking** toggle: reacting with the running loop's name stops it.
 - **squeeze** is a scripted long press: squeezed for 900 ms, then released with a boing and a small hop.
 - **sleepy** falls asleep; any activity wakes it (§9.7). Note that `react` itself is activity, so `react("sleepy")` while asleep wakes first and then sleeps again; the wake-up's hop (60 ms later, group `seq`) still fires, and its pending timer holds off idle sleep until then.
@@ -1286,6 +1289,7 @@ A two-character face for terminals, drawn on the body colour (24-bit background 
 | `focused` | `--` |
 | `surprised` | `°°` |
 | `wink` | `•^` |
+| `skeptical` | `-°` |
 | `angry` | `><` |
 | `worried` | `><` |
 | `scared` | `°°` |
@@ -1346,6 +1350,7 @@ A scenario (schema `spec/schema/scenario.v1.json`) is `{id, level, features, con
 | `act-lookDown` | L2 | 260 | Act: lookDown |
 | `act-lookUp` | L2 | 260 | Act: lookUp |
 | `act-scared` | L2 | 300 | Act: scared |
+| `act-skeptical` | L2 | 320 | Act: skeptical |
 | `act-sleepy` | L2 | 480 | Act: sleepy |
 | `act-squeeze` | L2 | 220 | Act: squeeze |
 | `act-success` | L2 | 240 | Act: success |

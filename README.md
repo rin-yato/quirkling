@@ -8,7 +8,7 @@ Two eyes, a few springs and strong opinions. Quirkling is a little mascot you dr
 
 ## What it gets up to
 
-- **17 moods.** Happy hop, sleepy, curious, thinking, scared, wink, a proud little "done!" and a sad "oops".
+- **18 moods.** Happy hop, sleepy, curious, thinking, scared, wink, a skeptical side-eye, a proud little "done!" and a sad "oops".
 - **Shows up where apps get boring.** Loading screens, empty states, 404s, toasts, chat bots, even the icon in your browser tab.
 - **Any shape.** Squircle, blob, cat, slime, a flickering flame. Same face, same personality.
 - **Polite.** It calms right down for people who prefer reduced motion.

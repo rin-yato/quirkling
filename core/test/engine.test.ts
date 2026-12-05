@@ -71,7 +71,7 @@ describe("acts", () => {
     expect(Math.abs(msOf(s.tick - launch) - 260)).toBeLessThanOrEqual(12)
   })
   test("every act runs and settles back to neutral", () => {
-    for (const a of ["hop", "hide", "scared", "curious", "focused", "surprised", "wink", "lookUp", "lookDown", "lookAround", "success", "error", "angry", "squeeze"]) {
+    for (const a of ["hop", "hide", "scared", "curious", "focused", "surprised", "wink", "skeptical", "lookUp", "lookDown", "lookAround", "success", "error", "angry", "squeeze"]) {
       const s = create(noBlink)
       step(s, [{ type: "react", name: a }])
       run(s, 1200)

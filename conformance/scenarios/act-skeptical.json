@@ -1,0 +1,10 @@
+{
+  "id": "act-skeptical",
+  "title": "Act: skeptical",
+  "level": "L2",
+  "features": ["acts","act:skeptical"],
+  "options": {"seed":1},
+  "ticks": 320,
+  "events": [{"tick":0,"type":"react","name":"skeptical"}],
+  "strip": [5,40,100,200]
+}

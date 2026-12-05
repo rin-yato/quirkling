@@ -8,6 +8,7 @@
     "focused",
     "surprised",
     "wink",
+    "skeptical",
     "lookUp",
     "lookDown",
     "lookAround",
@@ -189,6 +190,36 @@
           "op": "show",
           "expr": "wink",
           "ms": 900
+        }
+      ]
+    },
+    "skeptical": {
+      "ops": [
+        {
+          "t": 0,
+          "op": "cancelSeq"
+        },
+        {
+          "t": 0,
+          "op": "show",
+          "expr": "skeptical",
+          "ms": 2400
+        },
+        {
+          "t": 0,
+          "op": "gaze",
+          "x": -1,
+          "y": 0.1
+        },
+        {
+          "t": 1500,
+          "op": "blink",
+          "double": false
+        },
+        {
+          "t": 2400,
+          "op": "gaze",
+          "clear": true
         }
       ]
     },

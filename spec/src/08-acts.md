@@ -53,6 +53,7 @@ All delays count from the act's start tick, not from earlier ops. Ops at the sam
 
 - **hide** sinks the body out of view (`y = 98` puts it below the clip at 100), peeks back at `y = 44` looking curious, looks left and right, then hops back up. The reduced-motion version only shows `worried`.
 - **scared** shrinks the body (from the expression), ducks it (`duck`) and trembles. With `peek` the duck is shallower, for a mascot that peeks from an edge. It also starts the scare cooldown (§9.5), so a pointer rush right after a scripted scare doesn't scare it again.
+- **skeptical** shows the skeptical face (one eye narrowed, the other raised: a raised eyebrow, for a face with no brows) and side-eyes hard left, gives one deadpan blink at 1500 ms, then lets the gaze go at 2400 ms as the face clears. Under reduced motion it plays the same ops; only the blink is skipped (§6.6).
 - **loading** and **thinking** toggle: reacting with the running loop's name stops it.
 - **squeeze** is a scripted long press: squeezed for 900 ms, then released with a boing and a small hop.
 - **sleepy** falls asleep; any activity wakes it (§9.7). Note that `react` itself is activity, so `react("sleepy")` while asleep wakes first and then sleeps again; the wake-up's hop (60 ms later, group `seq`) still fires, and its pending timer holds off idle sleep until then.
