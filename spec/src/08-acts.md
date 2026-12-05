@@ -1,6 +1,6 @@
 ## 8. Acts {#acts}
 
-An **act** is a named reaction, started by a `react` event (§9.8) or by the engine itself (scare, §9.5). Acts are data: `spec/data/acts.json` lists each act as ops at times in ms.
+An **act** is a named reaction, started by a `react` event (§9.8) or by the engine itself (scare, §9.5). Acts are data: the data file `acts.json` (§1.1) lists each act as ops at times in ms.
 
 ### 8.1 Running an act {#run-act}
 

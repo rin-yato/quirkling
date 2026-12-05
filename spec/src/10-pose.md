@@ -70,7 +70,7 @@ Traces (§15.2) list the pose as 44 numbers in this order:
 
 ### 10.3 SVG reference mapping {#svg}
 
-The reference renderer (`core/src/render-svg.ts`) draws one `<svg viewBox="0 0 100 100" overflow="visible">`. Paint order and transforms:
+The reference renderer draws one `<svg viewBox="0 0 100 100" overflow="visible">`. Paint order and transforms:
 
 ```
 <defs><clipPath id=K><rect x=-300 y=-400 width=700 height=500/></clipPath></defs>
