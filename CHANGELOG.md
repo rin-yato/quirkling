@@ -10,3 +10,4 @@
 - **Behaviour change:** only interactive mascots get scared by a pointer rush (ruling R23). New scenario `scare-passive`.
 - The conformance checker ships as one file, `/conformance.mjs`, with every golden inside (Node 18+ or Bun), so a port can be checked without the repo.
 - **Behaviour change:** new `skeptical` expression (one eye narrowed, the other raised, a side-eye and a tilt) and `skeptical` act (side-eye glance, a deadpan blink, 2.4 s). New scenario `act-skeptical`; acts after `wink` in `acts.json` order shift.
+- Homepage: the motion toggle is gone (motion follows the OS setting), and the header fade is shorter.

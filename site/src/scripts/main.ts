@@ -8,22 +8,15 @@ const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = docu
 const root = document.documentElement
 
 // ---------------------------------------------------------------- motion + theme
+// Motion follows the OS setting; there is no site toggle.
 const mql = matchMedia("(prefers-reduced-motion: reduce)")
-const stored = localStorage.getItem("quirkling-motion")
-let reduced = stored ? stored === "reduced" : mql.matches
-const motionBtn = $("#motion-toggle")!
-const applyMotion = (v: boolean, save: boolean) => {
-  reduced = v
-  root.classList.toggle("reduced", v)
-  motionBtn.setAttribute("aria-pressed", String(v))
-  motionBtn.setAttribute("aria-label", v ? "Turn motion on" : "Reduce motion")
-  setReduced(v)
-  if (save) localStorage.setItem("quirkling-motion", v ? "reduced" : "full")
-}
+let reduced = mql.matches
 root.classList.toggle("reduced", reduced)
-motionBtn.setAttribute("aria-pressed", String(reduced))
-mql.addEventListener("change", (e) => { if (!localStorage.getItem("quirkling-motion")) applyMotion(e.matches, false) })
-motionBtn.addEventListener("click", () => applyMotion(!reduced, true))
+mql.addEventListener("change", (e) => {
+  reduced = e.matches
+  root.classList.toggle("reduced", reduced)
+  setReduced(reduced)
+})
 
 $("#theme-toggle")!.addEventListener("click", () => {
   const dark = !root.classList.contains("dark")

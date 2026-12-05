@@ -36,8 +36,7 @@ const og = new URL("/og.png", Astro.site)
       var t = localStorage.getItem("quirkling-theme")
       if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
       if (t === "dark") document.documentElement.classList.add("dark")
-      var m = localStorage.getItem("quirkling-motion")
-      if (m ? m === "reduced" : matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reduced")
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reduced")
     })()
   </script>
 </head>
