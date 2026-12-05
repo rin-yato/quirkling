@@ -44,6 +44,7 @@ This spec describes a cleaned-up version of the original study engine (glim.js, 
 | R20 | `setParams` accepted anything | `create` refuses configs with errors; `setConfig` ignores them (§3.3, §9.8) |
 | R21 | The loading loop showed no dots; only thinking pulsed its three dots in a row | Loading shows the dots too and spins them as a spinner: three dots on a circle, 900 ms a turn, leading dot brightest (tail 1, 0.6, 0.3). A `ds` channel morphs row ↔ spinner, and the pose carries each dot's position (§5.2, §6.3, §10.1). Under reduced motion they sit in the row at full opacity. **(visible)** |
 | R22 | `interactive` defaulted to true (so did the first 0.1 draft) | It defaults to false: a mascot is passive and decorative unless the host opts in (§3.2, §12) |
+| R23 | Any mascot could be scared by a pointer rush, including a small decorative logo | Only interactive mascots get scared; a passive one ignores the rush and keeps following (§9.5). **(visible)** |
 
 ### 99.3 Kept on purpose {#changes-kept}
 

@@ -415,7 +415,7 @@ function pointer(s: State, x: number, y: number) {
     P.fy = (y / d) * ease
   }
   const S = C.scare
-  if (s.cfg.behavior.scare && !s.reduced && s.tick > s.scareCD && !s.squeezed) {
+  if (s.interactive && s.cfg.behavior.scare && !s.reduced && s.tick > s.scareCD && !s.squeezed) {
     const near = Math.max(S.near.minPx, W * S.near.sizeK)
     const v = Math.sqrt(P.vx * P.vx + P.vy * P.vy) || 1
     const toward = -(P.vx * x + P.vy * y) / (v * d)

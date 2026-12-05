@@ -905,7 +905,7 @@ Events are applied in phase 1 of the step whose start tick they carry. Schema: `
 
 | event | fields | needs `interactive` |
 |---|---|---|
-| `pointer` | `x, y`: pointer position in host px, relative to the centre of the host | no |
+| `pointer` | `x, y`: pointer position in host px, relative to the centre of the host | no (but only an interactive mascot gets scared, §9.5) |
 | `enter`, `leave` | pointer entered or left the host | yes |
 | `down` | `button` (default 0) | yes |
 | `up`, `cancel` | | yes |
@@ -918,7 +918,7 @@ Events are applied in phase 1 of the step whose start tick they carry. Schema: `
 | `setHostSize` | `size` in px | no |
 | `setConfig` | `config`: a sparse config merged onto the current one | no |
 
-When `interactive` is false, `enter`, `leave`, `down`, `up` and `cancel` are ignored entirely, and a `key` event still counts as activity but never clicks. Events with an unknown `type` are ignored.
+When `interactive` is false, `enter`, `leave`, `down`, `up` and `cancel` are ignored entirely, and a `key` event still counts as activity but never clicks, and a `pointer` event still drives follow but never scares (§9.5). Events with an unknown `type` are ignored.
 
 The **host** owns the platform: it turns pointer, keyboard and media-query input into these events (appendix A.1). Pointer events are global: a host SHOULD send `pointer` for pointer moves anywhere in its window, not only over the mascot, because follow and scare work at a distance. A host SHOULD send `activity` for key presses, wheel and pointer-down anywhere.
 
@@ -960,7 +960,7 @@ Implementations SHOULD compute `d` as `sqrt(x·x + y·y)` rather than a library 
 
 ### 9.5 Scare {#scare}
 
-In `pointer`, after follow: if `cfg.behavior.scare`, not `reduced`, `now > scareCD` and not `squeezed`, then with
+In `pointer`, after follow: if `interactive`, `cfg.behavior.scare`, not `reduced`, `now > scareCD` and not `squeezed`, then with
 
 ```
 near   = max(80, 0.95·W)
@@ -969,6 +969,8 @@ toward = −(vx·x + vy·y) / (v·d)
 ```
 
 run act `scared` when **all** hold: `v > 2.2`, `toward > 0.8`, `d < near`, `prevD > 0.55·W`, `d < prevD − 6`. In words: the pointer moves fast, straight at the mascot, has just crossed into the near zone from outside, and is closing in.
+
+A passive mascot (`interactive` false, the default) is decorative and never gets scared by the pointer; it still follows it. `react("scared")` runs the act on any mascot.
 
 ### 9.6 Click {#click}
 
@@ -1324,6 +1326,7 @@ A scenario (schema `spec/schema/scenario.v1.json`) is `{id, level, features, con
 | `look-pupils-follow` | L3 | 300 | Look 'pupils': follow and hover |
 | `ruling-annoy-midair` | L3 | 240 | Ruling: annoyed on a click mid-hop settles down smoothly |
 | `scare` | L3 | 330 | Pointer rushing in: scared, ducks and trembles, then recovers |
+| `scare-passive` | L3 | 330 | A passive mascot ignores the same pointer rush: it only follows |
 | `reduced` | L4 | 600 | Reduced motion: click, success, error, loading, hide, sleepy |
 | `reduced-thinking` | L4 | 240 | Reduced motion: the thinking loop holds still (dots at full opacity) |
 | `reduced-toggle` | L4 | 120 | Reduced motion switched on mid-hop: the hop stops on the ground |
@@ -1414,6 +1417,7 @@ This spec describes a cleaned-up version of the original study engine (glim.js, 
 | R20 | `setParams` accepted anything | `create` refuses configs with errors; `setConfig` ignores them (§3.3, §9.8) |
 | R21 | The loading loop showed no dots; only thinking pulsed its three dots in a row | Loading shows the dots too and spins them as a spinner: three dots on a circle, 900 ms a turn, leading dot brightest (tail 1, 0.6, 0.3). A `ds` channel morphs row ↔ spinner, and the pose carries each dot's position (§5.2, §6.3, §10.1). Under reduced motion they sit in the row at full opacity. **(visible)** |
 | R22 | `interactive` defaulted to true (so did the first 0.1 draft) | It defaults to false: a mascot is passive and decorative unless the host opts in (§3.2, §12) |
+| R23 | Any mascot could be scared by a pointer rush, including a small decorative logo | Only interactive mascots get scared; a passive one ignores the rush and keeps following (§9.5). **(visible)** |
 
 ### 99.3 Kept on purpose {#changes-kept}
 

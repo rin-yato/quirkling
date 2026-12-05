@@ -1,0 +1,17 @@
+{
+  "id": "scare-passive",
+  "title": "A passive mascot ignores the same pointer rush: it only follows",
+  "level": "L3",
+  "features": ["input","scare","follow"],
+  "options": {"seed":1,"hostSize":200},
+  "ticks": 330,
+  "events": [
+    {"tick":10,"type":"pointer","x":510,"y":-240},
+    {"tick":62,"type":"pointer","x":425,"y":-200},
+    {"tick":64,"type":"pointer","x":340,"y":-160},
+    {"tick":66,"type":"pointer","x":255,"y":-120},
+    {"tick":68,"type":"pointer","x":170,"y":-80},
+    {"tick":70,"type":"pointer","x":85,"y":-40},
+    {"tick":72,"type":"pointer","x":0,"y":0}
+  ]
+}

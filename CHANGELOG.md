@@ -7,4 +7,5 @@
 - Rulings that differ from the original glim.js prototype: `spec/src/99-changes-from-glim.md`.
 - Homepage in `site/`: 17 live moods, an "Any shape" morpher, in-app demos (favicon, loading and empty states, toasts, chat), the agent prompt, and `/spec.md`, `/prompt.txt`, `/llms.txt`, `/llms-full.txt`.
 - **Behaviour change:** the `interactive` option defaults to false, so a mascot is passive and decorative unless the host opts in (ruling R22). Scenarios that need input now set `"interactive": true`; no golden changed.
+- **Behaviour change:** only interactive mascots get scared by a pointer rush (ruling R23). New scenario `scare-passive`.
 - The conformance checker ships as one file, `/conformance.mjs`, with every golden inside (Node 18+ or Bun), so a port can be checked without the repo.
