@@ -4,3 +4,4 @@ dist/
 *.log
 conformance-report.json
 .astro/
+.wrangler/

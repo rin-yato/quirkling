@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "quirkling",
+  "compatibility_date": "2026-12-01",
+  // Static homepage only: Astro builds site/dist, Cloudflare serves it.
+  "assets": {
+    "directory": "./site/dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "quirkling.rinyato.com", "custom_domain": true }]
+}

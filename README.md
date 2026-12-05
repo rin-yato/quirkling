@@ -4,7 +4,7 @@
 
 Two eyes, a few springs and strong opinions. Quirkling is a little mascot you drop into your app. It blinks, follows your cursor, hops when you poke it, dozes off when you leave it alone, and looks a bit worried when something breaks.
 
-👉 **[quirkling.dev](https://quirkling.dev)**: go poke it.
+👉 **[quirkling.rinyato.com](https://quirkling.rinyato.com)**: go poke it.
 
 ## What it gets up to
 
@@ -15,7 +15,7 @@ Two eyes, a few springs and strong opinions. Quirkling is a little mascot you dr
 
 ## Get your own
 
-Copy the prompt from [the site](https://quirkling.dev), paste it into your coding agent, and let it cook. The agent reads the spec and builds Quirkling for your stack (React, SwiftUI, Flutter, a terminal, whatever) and keeps going until every check passes.
+Copy the prompt from [the site](https://quirkling.rinyato.com), paste it into your coding agent, and let it cook. The agent reads the spec and builds Quirkling for your stack (React, SwiftUI, Flutter, a terminal, whatever) and keeps going until every check passes.
 
 ## Wait, a spec?
 
