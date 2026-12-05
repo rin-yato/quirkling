@@ -34,7 +34,7 @@ For reference only (implementations MUST still integrate §6.2 exactly): a set w
 
 ### A.5 Porting checklist {#porting}
 
-1. Load the data files; don't retype constants.
+1. Load the data files (`data/<name>.json` next to `spec.md`, or `spec/data/` in the repo); don't retype constants. If you can't load them at run time, generate code from them rather than copying numbers from the tables by hand.
 2. Implement `ticks`, xorshift32, `shapeN` and geometry. Pass L0 (resolve, geometry, favicon vectors).
 3. Implement channels, springs, expressions and layers. Pass L1.
 4. Implement the timer queue, ops and acts, hop, blink, shake, tremble and loops. Pass L2.

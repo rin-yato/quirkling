@@ -13,6 +13,7 @@ The engine is pure and deterministic: damped springs stepped at a fixed 120 Hz, 
 ## Docs
 
 - [Spec](${origin}/spec.md): the whole spec in one Markdown file. Normative; follow it exactly.
+- Data files: ${DATA_FILES.map((n) => `[${n}.json](${origin}/data/${n}.json)`).join(", ")}. The normative constants, expressions, acts and config ranges as JSON; the spec's tables are copies of them.
 - [Agent prompt](${origin}/prompt.txt): paste into a coding agent to add Quirkling to a project.
 - [Conformance suite](${origin}/conformance.mjs): the checker with every golden embedded, one file. Run \`node conformance.mjs --runner "<command>"\`.
 - [Full text](${origin}/llms-full.txt): this file followed by the spec.
@@ -33,5 +34,9 @@ The engine is pure and deterministic: damped springs stepped at a fixed 120 Hz, 
 - [Source](${GITHUB})
 `
 }
+
+/** The normative data files, served at /data/<name>.json next to /spec.md. */
+export const DATA_FILES = ["constants", "expressions", "acts", "config"] as const
+export const dataText = (name: string) => readFileSync(resolve(process.cwd(), `../spec/data/${name}.json`), "utf8")
 
 export const specText = () => readFileSync(resolve(process.cwd(), "../spec/SPEC.md"), "utf8")
