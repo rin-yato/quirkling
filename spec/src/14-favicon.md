@@ -10,7 +10,13 @@ The favicon is derived from the ResolvedConfig on a 32-unit grid (each unit is h
 4. Left eye: `x = 2·round((cxL − w/2)/2)`, `y = 2·round((cy − h/2)/2)`, with `round(v) = floor(v + 0.5)`. Right eye: `x' = 32 − x − w`, same y. Corner radius `min(w, h)/2`.
 Evaluate in binary64 exactly as written, left to right: `s = 32/max(G.w, G.h)` first.
 
-5. Ring eyes stay rings with stroke `max(2, 2·round(G.stroke·s/2))` (JavaScript `Math.round`); pupils and the glint are dropped.
+5. Ring eyes stay rings with stroke `ring = max(2, 2·round(G.stroke·s/2))` (JavaScript `Math.round`); pupils and the glint are dropped. `ring` is 0 for other shapes.
+6. **Drawing.** On a 32 × 32 viewBox with a transparent background:
+   - the body: the §4.1 outline of the body rect from step 1 (centre x 16, the config's roundness, wobble 0), filled with `color.body`;
+   - each eye, filled: a rounded rect `(x, y, w, h)` with corner radius `rx`, filled with `color.eye`;
+   - each eye, ring: an unfilled rounded rect inset by half the stroke, `(x + ring/2, y + ring/2, w − ring, h − ring)` with corner radius `(min(w, h) − ring)/2`, stroked with `color.eye` at width `ring`, so the stroke's outer edge is the eye rect.
+
+   Colours are the literal ResolvedConfig values, not the §13 CSS variables (a favicon can't read page styles). `color.glint` and `color.accent` are not used.
 
 The default config MUST give exactly the eyes `(6, 10, 6, 8)` and `(20, 10, 6, 8)`:
 
