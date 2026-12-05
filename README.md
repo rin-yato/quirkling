@@ -1,53 +1,75 @@
-# Quirkling
+<p align="center">
+  <a href="https://quirkling.rinyato.com"><img src=".github/readme/hero.svg" width="200" alt="Quirkling looking around, hopping, cheering and winking"></a>
+</p>
 
-**A tiny face that pays attention.**
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/title-dark.svg"><img src=".github/readme/title-light.svg" width="420" alt="Quirkling. A tiny face that pays attention."></picture>
+</p>
 
-Two eyes, a few springs and strong opinions. Quirkling is a little mascot you drop into your app. It blinks, follows your cursor, hops when you poke it, dozes off when you leave it alone, and looks a bit worried when something breaks.
+<p align="center">
+  <a href="https://quirkling.rinyato.com">Poke it live</a> &nbsp;·&nbsp; <a href="spec/SPEC.md">Read the spec</a> &nbsp;·&nbsp; <a href="https://quirkling.rinyato.com/prompt.txt">Agent prompt</a>
+</p>
 
-👉 **[quirkling.rinyato.com](https://quirkling.rinyato.com)**: go poke it.
+<br>
 
-## What it gets up to
+A little mascot for your app. Two eyes, a few springs and some opinions. It blinks, follows your cursor, hops when you poke it and dozes off if you leave it alone.
 
-- **18 moods.** Happy hop, sleepy, curious, thinking, scared, wink, a skeptical side-eye, a proud little "done!" and a sad "oops".
-- **Shows up where apps get boring.** Loading screens, empty states, 404s, toasts, chat bots, even the icon in your browser tab.
-- **Any shape.** Squircle, blob, cat, slime, a flickering flame. Same face, same personality.
-- **Polite.** It calms right down for people who prefer reduced motion.
+It's a bit shy on GitHub, though. It only really wakes up [on the site](https://quirkling.rinyato.com).
 
-## Get your own
+<br>
 
-Copy the prompt from [the site](https://quirkling.rinyato.com), paste it into your coding agent, and let it cook. The agent reads the spec and builds Quirkling for your stack (React, SwiftUI, Flutter, a terminal, whatever) and keeps going until every check passes.
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/h-does-dark.svg"><img src=".github/readme/h-does-light.svg" height="56" alt="What it gets up to"></picture>
 
-## Wait, a spec?
+<p align="center"><img src=".github/readme/moods.svg" width="720" alt="Eight of the 17 moods: hop, curious, success, wink, skeptical, scared, thinking, sleepy"></p>
+
+- 17 moods, from a happy hop to a sad little oops
+- Shows up where apps get dull: loading, empty states, 404s, toasts, chat, even the tab icon
+- Any shape you like. Squircle, cat, slime, a flickering flame
+- Calms right down for people who prefer reduced motion
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/h-get-dark.svg"><img src=".github/readme/h-get-light.svg" height="56" alt="Get your own"></picture>
+
+Copy [the prompt](https://quirkling.rinyato.com/prompt.txt) into your coding agent. It reads the spec, builds Quirkling for your stack (React, SwiftUI, Flutter, a terminal, whatever) and keeps going until every check passes.
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/h-spec-dark.svg"><img src=".github/readme/h-spec-light.svg" height="56" alt="Wait, a spec?"></picture>
 
 Quirkling isn't a library. It's a recipe plus a taste test.
 
-- **The recipe** ([`spec/SPEC.md`](spec/SPEC.md)) says exactly how it moves: every blink, wobble and hop.
-- **The taste test** is a bunch of recorded frames. A port passes only when it lands on every one of them.
+- [The recipe](spec/SPEC.md) says exactly how it moves, down to every blink and wobble
+- [The taste test](https://quirkling.rinyato.com/conformance.mjs) replays 115 recorded scenarios against your port, frame by frame
 
-So a Quirkling in Swift and a Quirkling in your browser twitch at exactly the same moment. Frame for frame.
+So a Quirkling in Swift and one in your browser blink on the same tick.
 
-<details>
-<summary><b>For tinkerers</b></summary>
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/h-hack-dark.svg"><img src=".github/readme/h-hack-light.svg" height="56" alt="For tinkerers"></picture>
 
 You need [Bun](https://bun.sh).
 
 ```sh
 bun install
-bun run site:dev     # the homepage on http://localhost:4321
+bun run site:dev     # the homepage on localhost:4321
 bun run check        # typecheck, tests, regenerate everything, run the checks
-bun run deploy       # check, build, then ship it to Cloudflare
+bun run deploy       # check, build, ship it to Cloudflare
 ```
 
-Porting it yourself? Read `spec/SPEC.md`, write a small runner (§15.4), then:
+Porting it yourself? Write a small runner (§15.4 of the spec), then:
 
 ```sh
-bun conformance/cli/index.ts --runner "<your command>" --level L3
+curl -fsSLO https://quirkling.rinyato.com/conformance.mjs
+node conformance.mjs --runner "<your runner command>"
 ```
 
-Repo map: `spec/` is the recipe, `core/` is the reference engine, `conformance/` is the taste test, `site/` is the homepage. Contributing rules live in [`AGENTS.md`](AGENTS.md).
+`spec/` is the recipe, `core/` the reference engine, `conformance/` the taste test, `site/` the homepage. House rules for contributors are in [AGENTS.md](AGENTS.md).
 
-</details>
+<br>
 
-## License
+<p align="center">
+  <img src=".github/readme/footer.svg" width="420" alt="A sleepy Quirkling: you read the whole thing. it fell asleep.">
+</p>
 
-MIT. Made with too much love for one little face by [Yato](https://github.com/rin-yato).
+<p align="center"><sub>MIT · made by <a href="https://github.com/rin-yato">Yato</a></sub></p>
