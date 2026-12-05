@@ -14,14 +14,19 @@ export class Mascot {
   private last = ""
   private label = ""
   private replayT = 0
-  constructor(readonly el: HTMLElement, readonly spec: MascotSpec, reduced: boolean) {
+  /** `seed` is the default when the spec sets none: each mascot on the page gets its own (§A.1). */
+  constructor(readonly el: HTMLElement, readonly spec: MascotSpec, reduced: boolean, seed = 1) {
     this.s = create(spec.config ?? {}, {
-      seed: spec.seed ?? 1, expr: spec.expr, loop: spec.loop ?? null, interactive: !!spec.interactive,
+      seed: spec.seed ?? seed, expr: spec.expr, loop: spec.loop ?? null, interactive: !!spec.interactive,
       peek: spec.peek, reducedMotion: reduced, hostSize: el.clientWidth || 100,
     })
     if (spec.interactive) this.bind()
   }
-  send(e: QuirklingEvent) { this.q.push(e) }
+  /** Queue an event for the next step. Pointer moves coalesce: only the latest one since the last step is kept (§A.1). */
+  send(e: QuirklingEvent) {
+    if (e.type === "pointer") { const i = this.q.findIndex((x) => x.type === "pointer"); if (i >= 0) this.q.splice(i, 1) }
+    this.q.push(e)
+  }
   react(name: string) { this.send({ type: "react", name }) }
   private bind() {
     const el = this.el, q = (e: QuirklingEvent) => this.send(e)
@@ -89,7 +94,7 @@ export function mountAll(isReduced: boolean) {
     for (const e of entries) byId.get((e.target as HTMLElement).id)?.send({ type: "setHostSize", size: (e.target as HTMLElement).clientWidth })
   })
   for (const el of document.querySelectorAll<HTMLElement>("[data-q]")) {
-    const m = new Mascot(el, JSON.parse(el.dataset.q!), reduced)
+    const m = new Mascot(el, JSON.parse(el.dataset.q!), reduced, all.length + 1)
     all.push(m)
     byId.set(el.id, m)
     io.observe(el)
