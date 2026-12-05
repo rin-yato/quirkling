@@ -6,7 +6,7 @@
  * always makes the same sound. `observe` only covers what no single click maps to: anger from rapid
  * clicks, a scare from rushing the pointer, a squeeze from press-and-hold, and waking up.
  * At unlock every sound is rendered once into a buffer, so clicks play instantly and identically; a
- * near-silent keep-alive stops USB and Bluetooth outputs from sleeping (and eating the next short sound).
+ * an inaudible 20 Hz keep-alive stops USB and Bluetooth outputs from sleeping (and eating the next short sound).
  * Debug: `localStorage.quirklingSoundDebug = "1"` logs every played or dropped sound and the keep-alive with console.debug.
  */
 import type { State } from "../../../core/src"
@@ -15,7 +15,7 @@ const KEY = "quirkling-sound"
 /** Level of everything except the boom. */
 const LEVEL = 0.5
 /** The boom's own output level: it bypasses the main compressor and is the loudest thing on the page. */
-const BOOM_LEVEL = 0.9
+const BOOM_LEVEL = 0.5
 /** The same sound restarting faster than this is a double fire, not a click. */
 const REPEAT_MS = 30
 const MAX_VOICES = 24
@@ -23,8 +23,13 @@ const MAX_VOICES = 24
 const LEAD = 0.01
 /** A sound queued while audio unlocks is dropped if the unlock takes longer than this. */
 const PENDING_MS = 1500
-/** Keep-alive level: about -80 dBFS, a couple of 16-bit steps, far below hearing but not digital silence. */
-const KEEP_LEVEL = 1e-4
+/**
+ * Keep-alive: a 20 Hz sine at 1% (-40 dBFS). Headphone DACs (USB EarPods, Bluetooth) treat -80 dBFS noise as silence
+ * and power down within a second, eating the next click; this keeps them awake. 20 Hz at that level is far below the
+ * threshold of hearing, and earbuds barely reproduce it.
+ */
+const KEEP_HZ = 20
+const KEEP_LEVEL = 0.01
 /** Stop the keep-alive and suspend audio after this long with no interaction. */
 const IDLE_MS = 60_000
 
@@ -41,7 +46,7 @@ let pending: { name: string; t: number }[] = []
 const buffers = new Map<string, AudioBuffer>()
 let bufOut: AudioNode | null = null
 let prerendered = false
-let keep: AudioBufferSourceNode | null = null
+let keep: { osc: OscillatorNode; gain: GainNode } | null = null
 let lastActivity = 0
 
 function readMuted() { try { return localStorage.getItem(KEY) === "off" } catch { return false } }
@@ -76,7 +81,7 @@ function makeGraph(c: BaseAudioContext): Graph {
   const wetLp = c.createBiquadFilter()
   wetLp.type = "lowpass"; wetLp.frequency.value = 2200
   const wet = c.createGain()
-  wet.gain.value = 0.45
+  wet.gain.value = 0.18
   boom.connect(out)
   boom.connect(verb).connect(wetLp).connect(wet).connect(out)
   const clip = c.createWaveShaper()
@@ -213,52 +218,33 @@ function noise(dur: number, o: NoiseOpts = {}) {
 }
 
 /** The raised-eyebrow reveal: a deep cinematic impact with a big-room tail. */
+/** Skeptical: one fat synthwave bass note, "bwowww": detuned saws and a sub, a resonant filter sweeping shut and a slow slide down. */
 function boom() {
-  const c = G.c, t0 = T0
-  // Low layers go through a saturator so their harmonics (80–250 Hz) carry on small speakers.
-  const sat = c.createWaveShaper()
-  sat.curve = softClip(5, 0.15)
-  sat.oversample = "4x"
-  const pre = c.createGain(); pre.gain.value = 0.9
-  const dc = c.createBiquadFilter(); dc.type = "highpass"; dc.frequency.value = 28
-  const tame = c.createBiquadFilter(); tame.type = "lowpass"; tame.frequency.value = 1400
-  pre.connect(sat).connect(dc).connect(tame).connect(bus)
-  // Sub: a fast pitch drop into a slow sag, long decay.
-  const sub = c.createOscillator()
-  sub.frequency.setValueAtTime(150, t0)
-  sub.frequency.exponentialRampToValueAtTime(45, t0 + 0.08)
-  sub.frequency.exponentialRampToValueAtTime(35, t0 + 1.8)
-  const sg = c.createGain()
-  env(sg, t0, 1, 0.004, 0.06, t0 + 1.9)
-  sub.connect(sg).connect(pre)
-  sub.start(t0); sub.stop(t0 + 2)
-  // A second, an octave up, decaying faster: the "chest" of the hit.
-  const body = c.createOscillator()
-  body.type = "triangle"
-  body.frequency.setValueAtTime(220, t0)
-  body.frequency.exponentialRampToValueAtTime(90, t0 + 0.07)
-  body.frequency.exponentialRampToValueAtTime(70, t0 + 0.8)
-  const bg = c.createGain()
-  env(bg, t0, 0.7, 0.004, 0.03, t0 + 0.9)
-  body.connect(bg).connect(pre)
-  body.start(t0); body.stop(t0 + 1)
-  // Punch: a mid-low knock (~120→80 Hz) that laptop speakers can actually play.
-  const knock = c.createOscillator()
-  knock.frequency.setValueAtTime(160, t0)
-  knock.frequency.exponentialRampToValueAtTime(82, t0 + 0.06)
-  knock.frequency.exponentialRampToValueAtTime(68, t0 + 0.6)
-  const kg = c.createGain()
-  env(kg, t0, 0.6, 0.004, 0.04, t0 + 0.6)
-  knock.connect(kg).connect(pre)
-  knock.start(t0); knock.stop(t0 + 0.7)
-  // Thump: a closing low-passed noise burst, saturated with the sub.
-  noise(0.45, { type: "lowpass", freq: 380, to: 90, q: 1.1, gain: 1.1, attack: 0.003, to2: pre, offset: 0.1 })
-  // Air: filtered noise that blooms into the reverb.
-  noise(0.9, { type: "bandpass", freq: 900, to: 220, q: 0.8, gain: 0.16, attack: 0.006, offset: 0.7 })
-  // Crack: a tiny dull transient so the attack reads.
-  noise(0.04, { type: "lowpass", freq: 2500, to: 800, gain: 0.25, attack: 0.003, offset: 1.3 })
+  const c = G.c, t0 = T0, len = 1.15, hz = 55 // A1
+  const lp = c.createBiquadFilter()
+  lp.type = "lowpass"; lp.Q.value = 7
+  lp.frequency.setValueAtTime(260, t0)
+  lp.frequency.exponentialRampToValueAtTime(2400, t0 + 0.06)
+  lp.frequency.exponentialRampToValueAtTime(380, t0 + 0.55)
+  lp.frequency.exponentialRampToValueAtTime(160, t0 + len)
+  const amp = c.createGain()
+  env(amp, t0, 0.55, 0.006, 0.25, t0 + len)
+  lp.connect(amp).connect(bus)
+  const voice = (type: OscillatorType, mult: number, cents: number, gain: number, to: AudioNode) => {
+    const o = c.createOscillator()
+    o.type = type; o.detune.value = cents
+    o.frequency.setValueAtTime(hz * mult, t0)
+    o.frequency.setValueAtTime(hz * mult, t0 + 0.45)
+    o.frequency.exponentialRampToValueAtTime(hz * mult * 0.75, t0 + len) // slide down a fourth
+    const g = c.createGain(); g.gain.value = gain
+    o.connect(g).connect(to)
+    o.start(t0); o.stop(t0 + len + 0.05)
+  }
+  voice("sawtooth", 1, -9, 0.32, lp)
+  voice("sawtooth", 1, 9, 0.32, lp)
+  voice("square", 0.5, 0, 0.18, lp)
+  voice("sine", 1, 0, 0.5, amp) // clean sub under the filter
 }
-
 // ---------------------------------------------------------------- the palette: [tail seconds, voice, bus]
 
 type Def = [number, () => void, ("boom")?]
@@ -427,20 +413,21 @@ function running() {
 
 function keepAliveStart() {
   if (!ctx || keep || muted || document.hidden || ctx.state !== "running") return
-  const n = ctx.sampleRate, b = ctx.createBuffer(1, n, n), d = b.getChannelData(0)
-  let seed = 4242
-  for (let i = 0; i < n; i++) { seed = (seed * 1103515245 + 12345) >>> 0; d[i] = ((seed / 2 ** 31) - 1) * KEEP_LEVEL }
-  keep = ctx.createBufferSource()
-  keep.buffer = b
-  keep.loop = true
-  keep.connect(ctx.destination)
-  keep.start()
+  const osc = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime
+  osc.frequency.value = KEEP_HZ
+  // Fade in so the start is never a click.
+  gain.gain.setValueAtTime(0, t)
+  gain.gain.linearRampToValueAtTime(KEEP_LEVEL, t + 0.2)
+  osc.connect(gain).connect(ctx.destination)
+  osc.start(t)
+  keep = { osc, gain }
   log("keep-alive start")
 }
 function keepAliveStop(why: string, suspend: boolean) {
   if (keep) {
-    try { keep.stop() } catch {}
-    keep.disconnect()
+    try { keep.osc.stop() } catch {}
+    keep.osc.disconnect()
+    keep.gain.disconnect()
     keep = null
     log("keep-alive stop", `(${why})`)
   }
