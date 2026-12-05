@@ -1,0 +1,15 @@
+# Workers static assets headers. HTML, txt and md keep the default (revalidate with the ETag).
+
+# Content-hashed by Vite.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Not hashed: give a font a new file name whenever its contents change.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/og.png
+  Cache-Control: public, max-age=86400
+
+/favicon.svg
+  Cache-Control: public, max-age=86400
