@@ -43,5 +43,6 @@ const og = new URL("/og.png", Astro.site)
 </head>
 <body>
   <slot />
+  {import.meta.env.PROD && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2692b2e94e1141878f33579673b37f20"}'></script>}
 </body>
 </html>
