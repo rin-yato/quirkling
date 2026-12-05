@@ -17,7 +17,8 @@
     "og": "bun tools/og.ts",
     "check": "bun run typecheck && bun test && bun run goldens && bun run spec && test -z \"$(git status --porcelain -- conformance/traces conformance/vectors spec)\" && bun run conformance",
     "site:dev": "bun install --cwd site && bun run --cwd site dev",
-    "site:build": "bun install --cwd site && bun run --cwd site build"
+    "site:build": "bun install --cwd site && bun run --cwd site build && bun conformance/bundle.ts",
+    "deploy": "bun run check && bun run site:build && node site/dist/conformance.mjs --runner \"bun core/runner.ts\" --report /dev/null > /dev/null && wrangler deploy"
   },
   "devDependencies": {
     "@types/bun": "^1.1.0",

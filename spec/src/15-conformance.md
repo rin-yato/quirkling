@@ -61,9 +61,13 @@ Stacks where a subprocess is awkward (browser-only, Elm) can load the same JSON 
 
 ### 15.5 Running the suite {#cli}
 
+Without the repository, download `conformance.mjs` from the site that serves this spec (next to `spec.md`). It is the same CLI with every scenario and golden embedded, and runs on Node 18+ or Bun:
+
 ```sh
-bun conformance/cli/index.ts --runner "<command>" [--level L3] [--only id,id] [--tol 1e-4] [--report conformance-report.json]
+node conformance.mjs --runner "<command>" [--level L3] [--only id,id] [--tol 1e-4] [--report conformance-report.json]
 ```
+
+From a checkout of the repository, run `bun conformance/cli/index.ts` with the same flags.
 
 The CLI feeds every scenario and vector up to the chosen level to the runner, compares the output with the goldens, prints `PASS`/`FAIL` with the first difference (tick, field, expected, got), and writes a JSON report. It exits non-zero on any failure.
 

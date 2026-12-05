@@ -13,8 +13,10 @@ A React template is coming. For now, on every stack (React included), implement 
    resolve (§3), geometry (§4), step (§5–9), pose (§10).
 2. A view for this stack that draws the pose (§10.3 has the SVG mapping).
    Step at a fixed 120 Hz from the frame callback (§A.1). No animation libraries.
-3. A runner (§15.4), then run the conformance suite until it passes:
-   quirkling-conformance --runner "<command that starts your runner>"
+3. A runner (§15.4), then run the conformance suite until it passes. It's one file with
+   every golden inside (Node 18+); keep it outside the source tree or gitignore it:
+   curl -fsSLO ${origin}/conformance.mjs
+   node conformance.mjs --runner "<command that starts your runner>"
    Aim for L4 and tell me the level you reach.
 4. Reduced motion (§11): follow the OS setting; a still mascot, instant expressions.
 5. Accessibility (§12): decorative when passive, a real button when interactive.

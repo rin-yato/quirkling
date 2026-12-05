@@ -3,5 +3,6 @@ dist/
 .DS_Store
 *.log
 conformance-report.json
+conformance/.bundle-*/
 .astro/
 .wrangler/

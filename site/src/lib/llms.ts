@@ -14,6 +14,7 @@ The engine is pure and deterministic: damped springs stepped at a fixed 120 Hz, 
 
 - [Spec](${origin}/spec.md): the whole spec in one Markdown file. Normative; follow it exactly.
 - [Agent prompt](${origin}/prompt.txt): paste into a coding agent to add Quirkling to a project.
+- [Conformance suite](${origin}/conformance.mjs): the checker with every golden embedded, one file. Run \`node conformance.mjs --runner "<command>"\`.
 - [Full text](${origin}/llms-full.txt): this file followed by the spec.
 
 ## Placement rules
