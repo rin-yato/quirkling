@@ -261,7 +261,7 @@ These belong to one mascot instance, not to the shared config:
 
 JSON types here are null, boolean, number, string, array and object; integers and fractions are both number. Each adjustment is `{path, from, to, rule}`: `from` is the value before the rule and `to` the value after it. A path can appear twice (for example "integer", then "range"). Colours are matched case-insensitively and kept verbatim. If `config` itself is not an object, `resolve` adds the error `config must be an object` and resolves `{}`.
 
-1. **Version.** If `spec` is present and is not a string matching `^\d+\.\d+$`, add an error. If its major differs from the engine's, add an error. Errors are reported; the result is still produced.
+1. **Version.** If `spec` is present (any value, including null) and is not a string matching `^\d+\.\d+$`, add the error `spec must be a 'major.minor' string`. Else, if its major differs from the engine's, add the error `spec <v> has a different major version than <engine>`, with `<v>` the config's string verbatim and `<engine>` the engine's version, for example `spec 1.0 has a different major version than 0.1`. Errors are reported; the result is still produced.
 2. **Start** from the defaults (§3.1).
 3. **Overlay** the config. For each top-level key except `$schema` and `spec`, in the order the keys appear in the config:
    - unknown key → warning `unknown key: <key>`, skip;
@@ -274,7 +274,24 @@ JSON types here are null, boolean, number, string, array and object; integers an
 7. **Colours.** A colour that is not `#rgb`, `#rrggbb` or `#rrggbbaa` becomes the default, with rule `"color"`.
 8. **Derived values.** `resolved.spec` is the engine's version; `resolved.springs` copies the spring sets from `constants.json` (§6.2).
 
-`adjusted` lists adjustments in the order the steps above produce them: step 3 in config order, then steps 4–7 in the order of the tables (`integers`, `ranges`, `enums` in `config.json`; colours in role order `body, eye, glint, accent`).
+`adjusted` lists adjustments in the order the steps above produce them: step 3 in config order, then steps 4–7, each walking its paths in this order:
+
+- integers (step 4): `behavior.idleMs`
+- ranges (step 5): `body.roundness`, `body.aspect`, `body.wobble`, `eyes.size`, `eyes.spacing`, `eyes.height`, `behavior.idleMs`
+- enums (step 6): `eyes.shape`
+- colours (step 7): `color.body`, `color.eye`, `color.glint`, `color.accent`
+
+**Messages.** Implementations MUST produce these strings exactly (conformance compares them):
+
+| list | message | when |
+|---|---|---|
+| errors | `config must be an object` | `config` is not a JSON object (null and arrays included) |
+| errors | `spec must be a 'major.minor' string` | step 1 |
+| errors | `spec <v> has a different major version than <engine>` | step 1 |
+| warnings | `unknown key: <key>` | step 3, unknown top-level key |
+| warnings | `unknown key: <key>.<sub>` | step 3, unknown nested key |
+
+There are no other messages. `errors` holds at most one entry (a non-object config resolves `{}`, which has no `spec`); `warnings` follow config order.
 
 ```example id=resolve-001 kind=resolve features=[resolve]
 {"config": {"body": {"aspect": 3}, "eyes": {"shape": "star", "size": "big"}, "hat": true}}

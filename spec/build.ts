@@ -41,6 +41,12 @@ const TABLES: Record<string, (arg?: string) => string | Promise<string>> = {
   },
   constants: (group) => table(["constant", "value"], flat((C as any)[group!], group).map(([k, v]) => ["`" + k + "`", v])),
   config: () => table(["key", "default", "range / values"], flat(CONFIG.defaults).map(([k, v]) => ["`" + k + "`", v, (CONFIG.ranges as any)[k] ? `${(CONFIG.ranges as any)[k][0]} … ${(CONFIG.ranges as any)[k][1]}` : (CONFIG.enums as any)[k] ? (CONFIG.enums as any)[k].join(", ") : ""])),
+  resolveOrder: () => [
+    `- integers (step 4): ${CONFIG.integers.map((p) => "`" + p + "`").join(", ")}`,
+    `- ranges (step 5): ${Object.keys(CONFIG.ranges).map((p) => "`" + p + "`").join(", ")}`,
+    `- enums (step 6): ${Object.keys(CONFIG.enums).map((p) => "`" + p + "`").join(", ")}`,
+    `- colours (step 7): ${Object.keys(CONFIG.defaults.color).map((p) => "`color." + p + "`").join(", ")}`,
+  ].join("\n"),
   terminal: () => table(["expression", "face"], Object.entries(EXPR.terminal).map(([k, v]) => ["`" + k + "`", "`" + v + "`"])),
   pose: () => table(["#", "pose key"], POSE_KEYS.map((k, i) => [i, "`" + k + "`"])),
   channelOrder: () => "`" + CHANNELS.join(" ") + "`",
