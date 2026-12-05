@@ -189,7 +189,7 @@ x = x XOR (x << 5)    (mod 2^32)
 draw = x / 2^32       (a double in [0, 1))
 ```
 
-The state is seeded from the instance option `seed`, an integer in 0…2^32 − 1 (default 1; other values are invalid). Seed 0 is not a valid xorshift state and MUST be replaced by 1831565813.
+The state is seeded from the instance option `seed`, an integer in 0…2^32 − 1 (default 1; other values are invalid). Hosts SHOULD pass only valid seeds. An engine given any other value MUST convert it as JavaScript `seed >>> 0` does (ToUint32): a fraction is truncated toward zero, then the value wraps modulo 2^32, and NaN or ±Infinity becomes 0. Seed 0 is not a valid xorshift state and MUST be replaced by 1831565813.
 
 Draws happen **only** at these points, in this order of occurrence:
 
@@ -798,7 +798,12 @@ The expression shown is chosen from **layers**. Each layer holds one expression 
 2. If `expr` is null, empty the layer; else set it.
 3. If `ms > 0` and `expr` is not null: schedule `layerClear(name)` in group `layer:<name>` after `ms`.
 
-Only expression names from §7.1 are valid. An op or event naming an unknown expression MUST be ignored (no state change).
+Only expression names from §7.1 are valid. An op or event naming an unknown expression MUST be ignored (no state change). In detail:
+
+- `setExpr` with an unknown name changes nothing.
+- `react` with a name that is neither an act nor an expression still counts as activity (§9.8), and does nothing else.
+- A `show` or `layer` op with an unknown name changes nothing, not even the layer's pending clear timer: check the name before calling setLayer. (The ops in `acts.json` only name valid expressions.)
+- The `expr` instance option falls back to `"neutral"` (§3.2, §5.3).
 
 The **mood** reported to hosts is `current()`. A host that needs change notifications compares the mood after each step.
 
@@ -997,8 +1002,8 @@ While asleep the body breathes (§6.3) and two z's drift up (§10.1). Blinks are
 
 - **react(name):** activity, then runAct(name) if it is an act, else `setLayer("show", name, 1800)` if it is an expression, else nothing (§8.2).
 - **setExpr(expr):** if `expr` is a known expression, `layers.base = expr`.
-- **setLoop(loop):** null → stopLoop; otherwise startLoop(loop) unless that loop is already running.
-- **setReduced(value):** `reduced = value`. When turning on: `air = null`, `jy = 0`, `shake = null`, `tremble = null`, `blinkT0 = −1`.
+- **setLoop(loop):** null → stopLoop; `"loading"` or `"thinking"` → startLoop(loop) unless that loop is already running. Any other value is ignored (no state change).
+- **setReduced(value):** `reduced = value`. If `value` is true, also set `air = null`, `jy = 0`, `shake = null`, `tremble = null`, `blinkT0 = −1`, whether or not `reduced` was already on. (None of these can start while `reduced` is on, so this is the same as clearing them only on the off → on change.) Turning it off clears nothing.
 - **setHostSize(size):** `hostSize = size`.
 - **setConfig(config):** `merged = deepMerge(sparse, config)` (objects merge key by key; every other value, including null and arrays, replaces). If `resolve(merged).errors` is not empty, ignore the event. Else `sparse = merged`, `cfg = resolve(merged).resolved`, recompute `G`. If blinking was on and is now off, cancel group `blink`. If it was off and is now on, scheduleBlink (one draw).
 

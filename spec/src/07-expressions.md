@@ -24,6 +24,11 @@ The expression shown is chosen from **layers**. Each layer holds one expression 
 2. If `expr` is null, empty the layer; else set it.
 3. If `ms > 0` and `expr` is not null: schedule `layerClear(name)` in group `layer:<name>` after `ms`.
 
-Only expression names from §7.1 are valid. An op or event naming an unknown expression MUST be ignored (no state change).
+Only expression names from §7.1 are valid. An op or event naming an unknown expression MUST be ignored (no state change). In detail:
+
+- `setExpr` with an unknown name changes nothing.
+- `react` with a name that is neither an act nor an expression still counts as activity (§9.8), and does nothing else.
+- A `show` or `layer` op with an unknown name changes nothing, not even the layer's pending clear timer: check the name before calling setLayer. (The ops in `acts.json` only name valid expressions.)
+- The `expr` instance option falls back to `"neutral"` (§3.2, §5.3).
 
 The **mood** reported to hosts is `current()`. A host that needs change notifications compares the mood after each step.

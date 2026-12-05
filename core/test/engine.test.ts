@@ -259,3 +259,29 @@ describe("determinism", () => {
     expect(JSON.stringify(go())).toBe(JSON.stringify(go()))
   })
 })
+
+describe("invalid input", () => {
+  test("setLoop with an unknown loop is ignored", () => {
+    const s = create(noBlink, { loop: "thinking" })
+    step(s, [{ type: "setLoop", loop: "spinning" as never }])
+    expect(s.loop).toBe("thinking")
+    const p = create(noBlink)
+    step(p, [{ type: "setLoop", loop: "spinning" as never }])
+    expect(p.loop).toBeNull()
+  })
+  test("an invalid seed converts like seed >>> 0", () => {
+    expect(seedRng(-1)).toBe(4294967295)
+    expect(seedRng(7.9)).toBe(7)
+    expect(seedRng(NaN)).toBe(C.rng.zeroSeedReplacement)
+  })
+  test("passive mascots follow but never get scared", () => {
+    const rush = (interactive: boolean) => {
+      const s = create(noBlink, { hostSize: 200, interactive })
+      const xs = [510, 425, 340, 255, 170, 85, 0]
+      run(s, 80, Object.fromEntries(xs.map((x, i) => [i ? 60 + i * 2 : 10, [{ type: "pointer", x, y: -x * 0.47 } as QuirklingEvent]])))
+      return current(s)
+    }
+    expect(rush(true)).toBe("scared")
+    expect(rush(false)).toBe("neutral")
+  })
+})

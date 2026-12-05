@@ -63,7 +63,7 @@ x = x XOR (x << 5)    (mod 2^32)
 draw = x / 2^32       (a double in [0, 1))
 ```
 
-The state is seeded from the instance option `seed`, an integer in 0…2^32 − 1 (default 1; other values are invalid). Seed 0 is not a valid xorshift state and MUST be replaced by 1831565813.
+The state is seeded from the instance option `seed`, an integer in 0…2^32 − 1 (default 1; other values are invalid). Hosts SHOULD pass only valid seeds. An engine given any other value MUST convert it as JavaScript `seed >>> 0` does (ToUint32): a fraction is truncated toward zero, then the value wraps modulo 2^32, and NaN or ±Infinity becomes 0. Seed 0 is not a valid xorshift state and MUST be replaced by 1831565813.
 
 Draws happen **only** at these points, in this order of occurrence:
 

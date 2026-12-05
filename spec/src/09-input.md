@@ -98,7 +98,7 @@ While asleep the body breathes (§6.3) and two z's drift up (§10.1). Blinks are
 
 - **react(name):** activity, then runAct(name) if it is an act, else `setLayer("show", name, 1800)` if it is an expression, else nothing (§8.2).
 - **setExpr(expr):** if `expr` is a known expression, `layers.base = expr`.
-- **setLoop(loop):** null → stopLoop; otherwise startLoop(loop) unless that loop is already running.
-- **setReduced(value):** `reduced = value`. When turning on: `air = null`, `jy = 0`, `shake = null`, `tremble = null`, `blinkT0 = −1`.
+- **setLoop(loop):** null → stopLoop; `"loading"` or `"thinking"` → startLoop(loop) unless that loop is already running. Any other value is ignored (no state change).
+- **setReduced(value):** `reduced = value`. If `value` is true, also set `air = null`, `jy = 0`, `shake = null`, `tremble = null`, `blinkT0 = −1`, whether or not `reduced` was already on. (None of these can start while `reduced` is on, so this is the same as clearing them only on the off → on change.) Turning it off clears nothing.
 - **setHostSize(size):** `hostSize = size`.
 - **setConfig(config):** `merged = deepMerge(sparse, config)` (objects merge key by key; every other value, including null and arrays, replaces). If `resolve(merged).errors` is not empty, ignore the event. Else `sparse = merged`, `cfg = resolve(merged).resolved`, recompute `G`. If blinking was on and is now off, cancel group `blink`. If it was off and is now on, scheduleBlink (one draw).

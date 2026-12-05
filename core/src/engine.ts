@@ -338,7 +338,10 @@ function applyEvent(s: State, e: QuirklingEvent) {
     case "activity": return activity(s)
     case "react": return react(s, e.name)
     case "setExpr": if (isExpr(e.expr)) s.layers.base = e.expr; return
-    case "setLoop": if (e.loop == null) stopLoop(s); else if (s.loop !== e.loop) startLoop(s, e.loop); return
+    case "setLoop":
+      if (e.loop == null) stopLoop(s)
+      else if ((e.loop === "loading" || e.loop === "thinking") && s.loop !== e.loop) startLoop(s, e.loop)
+      return
     case "setReduced": {
       s.reduced = !!e.value
       if (s.reduced) { s.air = null; s.jy = 0; s.shake = null; s.tremble = null; s.blinkT0 = -1 }
