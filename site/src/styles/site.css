@@ -66,17 +66,26 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* ---------------------------------------------------------------- header: content fades out under it */
 .top { position: sticky; top: 0; z-index: 20; isolation: isolate; }
 .top::before {
-  content: ""; position: absolute; inset: 0 0 -76px; z-index: -1; pointer-events: none;
+  /* cosine ease 48px→168px (header is 64px): slope is zero at both ends, so no visible edge */
+  content: ""; position: absolute; inset: 0 0 -104px; z-index: -1; pointer-events: none;
   background: linear-gradient(to bottom,
-    var(--bg) 0, var(--bg) 76px,
-    color-mix(in oklab, var(--bg) 94%, transparent) 86px,
-    color-mix(in oklab, var(--bg) 82%, transparent) 98px,
-    color-mix(in oklab, var(--bg) 64%, transparent) 110px,
-    color-mix(in oklab, var(--bg) 44%, transparent) 121px,
-    color-mix(in oklab, var(--bg) 26%, transparent) 131px,
-    color-mix(in oklab, var(--bg) 12%, transparent) 140px,
-    color-mix(in oklab, var(--bg) 4%, transparent) 147px,
-    transparent 152px);
+    var(--bg) 0, var(--bg) 48px,
+    color-mix(in oklab, var(--bg) 99.0%, transparent) 55.5px,
+    color-mix(in oklab, var(--bg) 96.2%, transparent) 63.0px,
+    color-mix(in oklab, var(--bg) 91.6%, transparent) 70.5px,
+    color-mix(in oklab, var(--bg) 85.4%, transparent) 78.0px,
+    color-mix(in oklab, var(--bg) 77.8%, transparent) 85.5px,
+    color-mix(in oklab, var(--bg) 69.1%, transparent) 93.0px,
+    color-mix(in oklab, var(--bg) 59.8%, transparent) 100.5px,
+    color-mix(in oklab, var(--bg) 50.0%, transparent) 108.0px,
+    color-mix(in oklab, var(--bg) 40.2%, transparent) 115.5px,
+    color-mix(in oklab, var(--bg) 30.9%, transparent) 123.0px,
+    color-mix(in oklab, var(--bg) 22.2%, transparent) 130.5px,
+    color-mix(in oklab, var(--bg) 14.6%, transparent) 138.0px,
+    color-mix(in oklab, var(--bg) 8.4%, transparent) 145.5px,
+    color-mix(in oklab, var(--bg) 3.8%, transparent) 153.0px,
+    color-mix(in oklab, var(--bg) 1.0%, transparent) 160.5px,
+    transparent 168px);
 }
 .top .wrap { display: flex; align-items: center; gap: 4px; height: 64px; padding-top: 4px; }
 .wordmark { display: inline-flex; align-items: center; gap: 0.4em; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); font-size: 19px; }
