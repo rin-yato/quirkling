@@ -1,5 +1,5 @@
 /* Quirkling site. Tokens from the original study: warm oklch greys, cobalt, Geist Serif / Instrument Sans / Geist Mono. */
-@font-face { font-family: "Geist Serif"; src: url(/fonts/geist-serif/GeistSerif-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Serif"; src: url(/fonts/geist-serif/GeistSerif-Regular-latin.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 :root {
   --gray-0: oklch(0.996 0.0012 80); --gray-1: oklch(0.982 0.0024 80); --gray-2: oklch(0.961 0.0032 80);
   --gray-3: oklch(0.948 0.0038 80); --gray-5: oklch(0.905 0.005 80); --gray-6: oklch(0.87 0.0055 78);
