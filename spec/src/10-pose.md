@@ -95,3 +95,20 @@ for each z: <g transform="translate(x y) scale(scale)" opacity=opacity> z polyli
 The body group rotates and scales about the bottom centre (50, 92). The zs sit outside the clip and outside the body group. Rendered numbers MAY be rounded (the reference rounds to 0.01); rounding MUST NOT feed back into the state.
 
 Other renderers (Canvas, SwiftUI, Flutter) MUST apply the same transforms in the same order. Appendix A.3 has notes.
+
+### 10.4 Extent and reserved space {#extent}
+
+The drawing is not confined to the 100 u box. The loop dots, the glint and the sleep z's sit above the body's top-right corner, and expressions lean the body by a few degrees. Nothing is ever drawn below y = 100 (the clip in §10.3).
+
+**Resting margins.** Without a hop, shake, tremble or press, everything the mascot draws stays inside the box grown by these margins, in u (over every expression, loop and sleep, with the gaze at its extremes):
+
+| side | margin | default config | what reaches it |
+|---|---|---|---|
+| top | `max(0, 28.3 − G.top)` | 16.3 | the sleep z's at the end of their drift; the loading dots reach 10.6 |
+| right | `max(0, G.w/2 − 33)` | 7 | the thinking dots on a leaning body, the z's |
+| left | `max(0, (G.w − 85)/2)` | 0 | a wide, square, leaning body |
+| bottom | 0 | 0 | (clipped) |
+
+A host MUST NOT clip the drawing to the 100 u box: draw with overflow visible, or enlarge the viewport by the margins. A host SHOULD keep the resting margins free of other content (padding, a gap, or surrounding space), so a decoration doesn't run into text or get cut off by a container. In host px a margin is `margin · hostSize / 100`: a 24 px logo with the default config needs about 4 px above it and 2 px to its right.
+
+**Motion.** A hop lifts the body group, dots and glint included, by up to about 21 u (power 1, §6.5). Shakes move it sideways by up to 8.8 u (annoyed, §9.6), and a press squashes it to 1.32 times its width (§9.3). At the default config motion reaches about 28 u above the box, 15 u past its right side and 5 u past its left. Motion MAY overflow the margins; a host that must contain it too reserves these larger margins.
