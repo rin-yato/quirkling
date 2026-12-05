@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src=".github/readme/title.svg" width="420" alt="Quirkling. A tiny face that pays attention.">
+  <picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/title-dark.svg"><img src=".github/readme/title-light.svg" width="420" alt="Quirkling. A tiny face that pays attention."></picture>
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@ It's a bit shy on GitHub, though. It only really wakes up [on the site](https://
 
 <br>
 
-<img src=".github/readme/h-does.svg" height="56" alt="What it gets up to">
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/h-does-dark.svg"><img src=".github/readme/h-does-light.svg" height="56" alt="What it gets up to"></picture>
 
 <p align="center"><img src=".github/readme/moods.svg" width="720" alt="Eight of the 17 moods: hop, curious, success, wink, skeptical, scared, thinking, sleepy"></p>
 
@@ -29,13 +29,13 @@ It's a bit shy on GitHub, though. It only really wakes up [on the site](https://
 
 <br>
 
-<img src=".github/readme/h-get.svg" height="56" alt="Get your own">
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/h-get-dark.svg"><img src=".github/readme/h-get-light.svg" height="56" alt="Get your own"></picture>
 
 Copy [the prompt](https://quirkling.rinyato.com/prompt.txt) into your coding agent. It reads the spec, builds Quirkling for your stack (React, SwiftUI, Flutter, a terminal, whatever) and keeps going until every check passes.
 
 <br>
 
-<img src=".github/readme/h-spec.svg" height="56" alt="Wait, a spec?">
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/h-spec-dark.svg"><img src=".github/readme/h-spec-light.svg" height="56" alt="Wait, a spec?"></picture>
 
 Quirkling isn't a library. It's a recipe plus a taste test.
 
@@ -46,7 +46,7 @@ So a Quirkling in Swift and one in your browser blink on the same tick.
 
 <br>
 
-<img src=".github/readme/h-hack.svg" height="56" alt="For tinkerers">
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/h-hack-dark.svg"><img src=".github/readme/h-hack-light.svg" height="56" alt="For tinkerers"></picture>
 
 You need [Bun](https://bun.sh).
 

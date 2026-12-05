@@ -1,7 +1,7 @@
 /**
  * README art, recorded from the reference engine: bun run readme-art → .github/readme/*.svg
  * GitHub shows SVGs in <img> without scripts, so each animation is a flipbook: real engine frames toggled with CSS steps.
- * Text uses a warm mid-grey that reads on GitHub's light and dark themes, with a tiny font subset embedded.
+ * Headings come in -light and -dark files for GitHub's themes; small labels use one mid-grey. Text embeds a tiny font subset.
  */
 import { spawnSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
@@ -11,7 +11,9 @@ import { create, pose, renderSVG, step, type QuirklingConfig } from "../core/src
 
 const root = new URL("..", import.meta.url).pathname
 const OUT = join(root, ".github/readme")
-const INK = "#87817A", INK_SOFT = "#9A958E"
+/** Heading ink per GitHub theme (README picks one with <picture>), plus one muted grey that reads on both. */
+const THEMES = { light: { ink: "#1F2328", soft: "#59636E" }, dark: { ink: "#F0F6FC", soft: "#9198A1" } } as const
+const INK_SOFT = "#9A958E"
 const SERIF = join(root, "site/public/fonts/geist-serif/GeistSerif-Regular-latin.woff2")
 const SANS = join(root, "site/node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2")
 
@@ -71,11 +73,11 @@ const files: Record<string, string> = {}
   files["hero.svg"] = svg(220, 216, m.css, m.defs, m.g, "Quirkling looking around, hopping, cheering and winking")
 }
 
-// Title and tagline, light serif in mid-grey.
-{
+// Title and tagline, light serif.
+for (const [theme, c] of Object.entries(THEMES)) {
   const t = "Quirkling", tag = "A tiny face that pays attention."
-  const css = face("S", SERIF, t) + face("I", SANS, tag) + `text{fill:${INK};text-anchor:middle}.t{font:400 64px S}.g{font:400 19px I;fill:${INK_SOFT};letter-spacing:.01em}`
-  files["title.svg"] = svg(520, 120, css, "", `<text class="t" x="260" y="66">${t}</text><text class="g" x="260" y="108">${tag}</text>`, `${t}. ${tag}`)
+  const css = face("S", SERIF, t) + face("I", SANS, tag) + `text{fill:${c.ink};text-anchor:middle}.t{font:400 64px S}.g{font:400 19px I;fill:${c.soft};letter-spacing:.01em}`
+  files[`title-${theme}.svg`] = svg(520, 120, css, "", `<text class="t" x="260" y="66">${t}</text><text class="g" x="260" y="108">${tag}</text>`, `${t}. ${tag}`)
 }
 
 // Section headings: a small mascot in a matching mood next to a light serif label.
@@ -86,9 +88,9 @@ const SECTIONS: [string, string, Ev[]][] = [
   ["hack", "For tinkerers", [{ tick: 0, type: "setExpr", expr: "focused" }]],
 ]
 for (const [key, label, ev] of SECTIONS) {
-  const m = mascot("s", record(ev, 360, { every: 8 }), 4, 14, 34)
-  const css = m.css + face("S", SERIF, label) + `text{font:400 30px S;fill:${INK}}`
-  files[`h-${key}.svg`] = svg(520, 56, css, m.defs, m.g + `<text x="54" y="45">${label}</text>`, label)
+  const m = mascot("s", record(ev, 360, { every: 8 }), 4, 14, 34), font = face("S", SERIF, label)
+  for (const [theme, c] of Object.entries(THEMES))
+    files[`h-${key}-${theme}.svg`] = svg(520, 56, m.css + font + `text{font:400 30px S;fill:${c.ink}}`, m.defs, m.g + `<text x="54" y="45">${label}</text>`, label)
 }
 
 // Mood strip: eight favourites, each looping its act, labelled underneath.
